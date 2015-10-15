@@ -1,0 +1,5 @@
+Welcome to the IVCT wiki!
+
+This will be the place for all framework and test cases developers to get information about the structure and the status of the IVCT software. 
+
+Right now, it is just a placeholder :-(
