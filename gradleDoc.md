@@ -8,10 +8,10 @@ By using the gradle Wrapper for the IVCT_Framework there is no need to install g
 ## Used gradle tasks for IVCT_Framework
 All of the following tasks should be executed in a commandline window opened in the root folder of the repository.
 
-* gradlew clean  : clean up (remove compiled classes, jars, distributions)
-* gradlew cleanEclipse  : clean up eclipse specific files (.settings folder, .classpath, etc.)
-* gradlew eclipse   : create eclipse project files
-* gradlew compileJava   : compile all projects
-* gradlew install   : build artifacts for all projects and deploy them to the local maven repository (normally located inside the .m2 folder of the user profile)
-* gradlew installDist   : build distributions for running the Framework without eclipse. The zip files will be stored in the <projectname>/build/distributions folder of each project
-* gradlew run   : run the main class of each project defined in the project's gradle configuration. Since all those classes share the same commandline window for logging, this is probably not the best idea.
+* `gradlew clean`  : clean up (remove compiled classes, jars, distributions)
+* `gradlew cleanEclipse`  : clean up eclipse specific files (.settings folder, .classpath, etc.)
+* `gradlew eclipse`   : create eclipse project files
+* `gradlew compileJava`   : compile all projects
+* `gradlew install`   : build artifacts for all projects and deploy them to the local maven repository (normally located inside the .m2 folder of the user profile)
+* `gradlew installDist`   : build distributions for running the Framework without eclipse. The zip files will be stored in the `<projectname>/build/distributions` folder of each project
+* `gradlew run`   : run the main class of each project defined in the project's gradle configuration. Since all those classes share the same commandline window for logging, this is probably not the best idea.
