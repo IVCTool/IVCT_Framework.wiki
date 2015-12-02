@@ -15,3 +15,7 @@ All of the following tasks should be executed in a commandline window opened in 
 * `gradlew install`   : build artifacts for all projects and deploy them to the local maven repository (normally located inside the .m2 folder of the user profile)
 * `gradlew installDist`   : build distributions for running the Framework without eclipse. The zip files will be stored in the `<projectname>/build/distributions` folder of each project
 * `gradlew run`   : run the main class of each project defined in the project's gradle configuration. Since all those classes share the same commandline window for logging, this is probably not the best idea.
+
+## Necessary tasks
+If you want to use eclipse for working with the projects, then you should use `gradlew eclipse` to let gradle create the eclipse projects and afterwards import them into eclipse.
+If you want to compile the example testsuites, then you have to use `gradlew install` because the projects from the other repositories will search for the IVCT_framework artifacts inside the local maven repository on your computer.
