@@ -1,3 +1,17 @@
 # Building the IVCT_framework with gradle
 
-The decision to use gradle is described in more detail in [[The decision to choose gradle|https://github.com/MSG134/LoggingTests/wiki/The-decision-to-choose-gradle]].
+The decision to use gradle is described in more detail in [["The decision to choose gradle"|https://github.com/MSG134/LoggingTests/wiki/The-decision-to-choose-gradle]] inside the Loggingtests repository.
+
+## Using Gradle Wrapper
+By using the gradle Wrapper for the IVCT_Framework there is no need to install gradle on your own since the wrapper will automatically download and setup the required version of gradle for building the framework. To be able to do this, the wrapper has to access the internet. If there are any proxies, be sure to adjust the proxy configuration.
+
+## Used gradle tasks for IVCT_Framework
+All of the following tasks should be executed in a commandline window opened in the root folder of the repository.
+
+* gradlew clean  : clean up (remove compiled classes, jars, distributions)
+* gradlew cleanEclipse  : clean up eclipse specific files (.settings folder, .classpath, etc.)
+* gradlew eclipse   : create eclipse project files
+* gradlew compileJava   : compile all projects
+* gradlew install   : build artifacts for all projects and deploy them to the local maven repository (normally located inside the .m2 folder of the user profile)
+* gradlew installDist   : build distributions for running the Framework without eclipse. The zip files will be stored in the <projectname>/build/distributions folder of each project
+* gradlew run   : run the main class of each project defined in the project's gradle configuration. Since all those classes share the same commandline window for logging, this is probably not the best idea.
