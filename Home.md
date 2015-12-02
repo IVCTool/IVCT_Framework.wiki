@@ -5,3 +5,4 @@ This will be the place for all framework and test cases developers to get inform
 Right now, it is just a placeholder :-(
 
 * [[Guidelines for branching and merging|branchHandling]]
+* [[Building the IVCT_Framework with gradle|gradleDoc]]
