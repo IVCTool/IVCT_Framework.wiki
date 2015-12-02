@@ -1,0 +1,20 @@
+# Guidelines for branching and merging
+
+GitHub offers easy-to-use branching and merging of the code. Therefore, a common understanding on how to handle those branches is needed.
+
+## Branches used for IVCT_Framework
+Our current proposal is to use personal branches along with the two special branches "master" and "development".
+
+The "master" branch should only contain stable versions. To achieve this, only a limited number of team members should be allowed to approve pull requests to this branch.
+
+The purpose of the "development" branch is to act as the common root of all the developer's branches. When a developer has finished work on a special task inside his personal branch he should merge his work to the "development" branch to achieve an early integration with the tasks/code of other developers.
+
+The actual development should be done inside the personal branch(es) of each developer.
+
+As an example, the way of a new feature through the branches is described in the following paragraph:
+A new feature should ideally start as a feature Request in the list of issues.
+If a developer decides to work on this feature, he would do this in his personal branch. As soon as the code reaches a state where it makes sense to share it with other developers, the code should be merged to the "development" branch via a pull request.
+After the code has finally matured inside the "development" branch it can be merged to the "master" branch for upcoming releases. This merge should be approved by selected team members.
+
+## Who should approve pull-requests to the "development" branch?
+Since merging is the critical part of collaboration where things can get broken, it is wise to have those people at hand knowing the code the best. So it is naturally that the developer who produced the code should also do the merge.
