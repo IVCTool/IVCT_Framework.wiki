@@ -6,3 +6,4 @@ Right now, it is just a placeholder :-(
 
 * [[Guidelines for branching and merging|branchHandling]]
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
+* [[Using the framework with a 3rd-party RTI Implementation|3rdpartyRti]]
