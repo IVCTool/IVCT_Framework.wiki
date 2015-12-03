@@ -9,3 +9,4 @@ Right now, it is just a placeholder :-(
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
 * [[Using the framework with a 3rd-party RTI Implementation|3rdpartyRti]]
 * [[Test case logging|TClogging]]
+* [[Starting the Testcases using the JMSTestRunner|jmstestrunner]]
