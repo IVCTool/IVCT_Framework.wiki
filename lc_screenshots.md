@@ -8,6 +8,7 @@ Caution: Since the referenced jars are located in your local gradle cache, the f
 ![](images/run_configuration_002.PNG)
 ### Step 3: Add Projects
 ![](images/run_configuration_003.PNG)
+### Step 4: Remove IEEE1516e project
 ![](images/run_configuration_004.PNG)
 ![](images/run_configuration_005.PNG)
 ![](images/run_configuration_006.PNG)
