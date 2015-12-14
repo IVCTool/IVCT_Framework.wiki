@@ -1,8 +1,12 @@
 # Screenshots for launch configurations
 ## A List of screenshots how to remove the IEEE1516 project from the launch configuration
+Caution: Since the referenced jars are located in your local gradle cache, the folder names will most likely differ from the ones shown in these screenshots!
 
+### Step 1: Open Launch configuration
 ![](images/run_configuration_001.PNG)
+### Step 2: Expand Launch configuration
 ![](images/run_configuration_002.PNG)
+### Step 3: Add Projects
 ![](images/run_configuration_003.PNG)
 ![](images/run_configuration_004.PNG)
 ![](images/run_configuration_005.PNG)
