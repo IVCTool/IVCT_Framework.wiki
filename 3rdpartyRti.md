@@ -10,6 +10,7 @@ If you are using eclipse, you will have to go to the "Run configurations" settin
 ### Remarks for setting up the eclipse lauch configurations
 
 Unfortunetaly you cannot simply remove the IEEE1516e project from the default classpath of a launch configuration. You have to remove the default configuration instead and (re-)add all other projects and libraries except IEEE1516e manually (via "add Project" and "add external jar"). We suggest to expand the default configuration first and then add the needed projects and jars listed in that default configuration (except the IEEE1516e project/jar) and as the last step remove the default configuration. By doing so, you will be able to check if you have forgotten something.
+(see [[launch configuration screenshots|lc_screenshots]]
 
 ## Adding the necessary RTI libraries to the classpath
 To be able to use such a 3rd-party RTI you will have to include its jars to the classpath. 
