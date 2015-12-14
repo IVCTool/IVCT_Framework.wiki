@@ -1,0 +1,59 @@
+# Overview
+
+A test case (TC) is a program designed to test a certain aspect of a communication protocol. The aspect to be tested is described by a test purpose. The task of a TC writer is to write a TC program that performs the test specified by a test purpose. To be able to write these TC programs it is necessary to understand the environment in which the TC program runs. The rest of this guide will describe the test system architecture, how logging is used and how to create TCs.
+
+# Test System Architecture
+
+The test system is designed to support the TC writer by automatically logging all HLA services and parameters, support a TC structure with three distinct phases according to ISO 9646 and allow the TC writer to add routines of any required complexity into a test suite specific library. Thus after a certain design phase and initial implementation of the library, the TC writer can concentrate on the logic specific for a TC and let the rest of the test system handle the repeating and time consuming details within the library.
+
+The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "<method name> not implemented".
+
+The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks.
+
+The automatic federateAmbassador logging is achieved by using an extra logging federateAmbassador (IVCT_LoggingFederateAmbassador) whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the TS_x_TC_y_Model. The RTI will call the IVCT_LoggingFederateAmbassador and it will forward the call to the TS_x_TC_y_Model.
+
+The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method of the same HLA signature should be added to the TS_x_TC_y_Model. This method will then store any relevant data within the TS_x_TC_y_Model and then call the IVCT_RTIambassador.
+
+Callbacks are received by adding methods with the same HLA signature to the TS_x_TC_y_Model. The required data is then stored as necessary within the TS_x_TC_y_Model for use in the test case. Retrieval methods should also be added to the TS_x_TC_y_Model to avoid any accidental corruption of the stored data.
+
+Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback is called within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation or delegate this evaluation to a method within the TS_x_TC_y_Model.
+
+# Logging
+
+The test system uses the SLF4J to log the TC and protocol data. The test system uses logback to send the log data via a JMS bus to a central log management component. The log data is distributed to various files according to the type of data. The verdicts are collected and written to a test session summary.
+
+# Test Case
+
+A test case is derived from AbstractTestCase which enforces the ISO 9646 concept of preamble, test_body and postamble. In the preambleAction the protocol sequence and data to bring the SUT into the state requied for the test purpose is specified. In the performTest is the sequence and data to test the purpose of the TC. In the postambleAction is the sequence and data to bring the SUT back into a stable state.
+
+# Test Results
+
+If all three phases of the TC (preamble, test_body and postamle) occur without error, then a TC is determined to be PASSED. If an error occurs in the test_body and the test purpose was not met, the verdict will be FAILED else if some other error occurs, the verdict will be INCONCLUSIVE. If an error occurs in preamble or postamble the verdict shall be INCONCLUSIVE. A text message should be included in the verdict in case of FAILED or INCONCLUsive. The test system shall record all the verdicts of a test session and make a summary of the verdicts and corresponding text messages.
+
+# Quick Guide to writing Test Cases
+
+## Test Suite Specific Base Model
+
+It should be pointed out that the methods in the TS_x_TC_y_Model are equivalent to those in a TC and a well-designed test suite will place those methods that non-trivial and are used by more than one TC into the TS_x_TC_y_Model. The TS_x_TC_y_Model is derived from the IVCT_BaseModel which contains e.g. the initiateRti and terminateRti methods to use in most HLA protocol test cases.
+
+TCs usually have a number of protocol sequences, test evaluation logic, data generation etc... in common. These can be programmed once and placed in the TS_x_TC_y_Model for use by any TC in the test suite. The bundling of initiateRTI and terminateRTI sequences in the IVCT_BaseModel is a good example of this kind of code. All HLA services and any necessary program logic are available in the TS_x_TC_y_Model. It should be noted however that the TS_x_TC_y_Model is most useful and maintainable when the methods and code are straight-forward and well-documented.
+
+Callbacks are called asynchrously, but have to be evaluated by the TC. The test case writer has to decide whether to use polling, semaphore etc... to synchronize and evaluate the callbacks with the TC logic. The mechanism of how the synchonisation works should not appear in the TCs, but should be in a method in the TS_x_TC_y_Model where it can be maintained or changed independently of the TCs themselves.
+
+The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, doing the test and getting the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for methods that cover the sequences required or whether it is sensible to add methods to cover any new sequences required.
+
+Using a blank TC as basis the TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. The TC writer should then add the text of the test purpose the beginning of the TC execution so that this appears in the log file for the TC. 
+At various points in the TC it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC.
+
+## Test Case Variables
+
+There are several ways to handle variables within the test cases: explicitly in each TC, in an extra class to hold all TC variables or within the TS_x_TC_y_Model as public variables. The test case writer has to decide which way is the easiest to use. Each test suite can handle these TC variables differently if desired.
+
+## Test Case Parameters
+
+As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located or where log files have to be written.
+
+## Test Case Constructs
+
+It may be interesting to have a loop in the TC to do the same sequences in the test_body with different data values. The TC should be stopped upon upon detecting an error and the verdict message should include the index value of the loop when the error occurred.
+
