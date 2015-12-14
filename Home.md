@@ -2,8 +2,6 @@ Welcome to the IVCT wiki!
 
 This will be the place for all framework and test cases developers to get information about the structure and the status of the IVCT software. 
 
-Right now, it is just a placeholder :-(
-
 * [[Prerequisites for participating in IVCT_Framework development|prerequisites]]
 * [[Guidelines for branching and merging|branchHandling]]
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
