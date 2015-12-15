@@ -32,9 +32,9 @@ If all three phases of the TC (preamble, test_body and postamle) occur without e
 
 # Quick Guide to writing Test Cases
 
-## Test Suite Specific Base Model
+## Test Suite Specific Model
 
-It should be pointed out that the methods in the TS_x_TC_y_Model are equivalent to those in a TC and a well-designed test suite will place those methods that non-trivial and are used by more than one TC into the TS_x_TC_y_Model. The TS_x_TC_y_Model is derived from the IVCT_BaseModel which contains e.g. the initiateRti and terminateRti methods to use in most HLA protocol test cases.
+It should be pointed out that using the methods from the TS_x_TC_y_Model are equivalent to explicitly using the services those in a TC. A well-designed test suite will place the methods that non-trivial and are used by more than one TC into the TS_x_TC_y_Model. The TS_x_TC_y_Model is derived from the IVCT_BaseModel which contains e.g. the initiateRti and terminateRti methods to use in most HLA protocol test cases.
 
 TCs usually have a number of protocol sequences, test evaluation logic, data generation etc... in common. These can be programmed once and placed in the TS_x_TC_y_Model for use by any TC in the test suite. The bundling of initiateRTI and terminateRTI sequences in the IVCT_BaseModel is a good example of this kind of code. All HLA services and any necessary program logic are available in the TS_x_TC_y_Model. It should be noted however that the TS_x_TC_y_Model is most useful and maintainable when the methods and code are straight-forward and well-documented.
 
