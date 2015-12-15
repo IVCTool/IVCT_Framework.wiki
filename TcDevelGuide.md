@@ -42,16 +42,23 @@ Callbacks are called asynchronously, but have to be evaluated by the TC. The tes
 
 The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, doing the test and getting the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for methods that cover the sequences required or whether it is sensible to add methods to cover any new sequences required.
 
-Using a blank TC as basis the TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. The TC writer should then add the text of the test purpose the beginning of the TC execution so that this appears in the log file for the TC. 
-At various points in the TC it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC.
+## Test Case Parameters
+
+As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located or where log files have to be written.
 
 ## Test Case Variables
 
 There are several ways to handle variables within the test cases: explicitly in each TC, in an extra class to hold all TC variables or within the TS_x_TC_y_Model as public variables. The test case writer has to decide which way is the easiest to use. Each test suite can handle these TC variables differently if desired.
 
-## Test Case Parameters
+## Test Case Methods
 
-As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located or where log files have to be written.
+When writing a test suite, the same logic for handling a sequence of services or evaluation may required for more than one TC. In such a case a method to handle this logic should be added to the TS_x_TC_y_Model. These methods should be written in a straight-forward manner so that they can be verified easily since they constitute put of a TC.
+
+## Test Case Coding
+
+Using a TC template as basis for the TC, the TC writer should add the text of the test purpose the beginning of the TC execution so that this appears in the log file for the TC. 
+
+The TC writer should decide what services with data, receiving callbacks and evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the the phases: preamble, test_body and postamble. At various points in the TC it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC.
 
 ## Test Case Constructs
 
