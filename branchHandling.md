@@ -1,5 +1,7 @@
 # Guidelines for branching and merging
 
+for general information on using the github service, please have a look at the bootcamp pages from github ( https://help.github.com/categories/bootcamp/ ).
+
 GitHub offers easy-to-use branching and merging of the code. Therefore, a common understanding on how to handle those branches is needed.
 
 ## Branches used for IVCT_Framework
