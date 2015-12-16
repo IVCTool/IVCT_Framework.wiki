@@ -10,13 +10,13 @@ The test suite specific library (TS_x_TC_y_Model) is a crucial component used by
 
 The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
-The automatic federateAmbassador logging is achieved by using an extra logging federateAmbassador (IVCT_LoggingFederateAmbassador) whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the TS_x_TC_y_Model. The RTI will call the IVCT_LoggingFederateAmbassador and it will forward the call to the TS_x_TC_y_Model.
+The automatic federateAmbassador logging is achieved by using an extra logging federateAmbassador (IVCT_LoggingFederateAmbassador) whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the TS_x_TC_y_Model. Thus the RTI will call the IVCT_LoggingFederateAmbassador and it will in turn forward the call to the TS_x_TC_y_Model.
 
-The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method of the same HLA signature should be added to the TS_x_TC_y_Model. This method will then store any relevant data within the TS_x_TC_y_Model and then call the IVCT_RTIambassador.
+The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method of the same HLA signature should be added to the TS_x_TC_y_Model. This method will be programmed to store any relevant data within the TS_x_TC_y_Model and then call the IVCT_RTIambassador.
 
-Callbacks are received by adding methods with the same HLA signature to the TS_x_TC_y_Model. The required data is then stored as necessary within the TS_x_TC_y_Model for use in the test case. Retrieval methods should also be added to the TS_x_TC_y_Model to avoid any accidental corruption of the stored data.
+Callbacks are received by adding methods with the same HLA signature to the TS_x_TC_y_Model. The required data is then stored as necessary within the TS_x_TC_y_Model for use in the test case. Data retrieval methods should also be added to the TS_x_TC_y_Model to avoid any accidental corruption of the stored data.
 
-Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback is called within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation or delegate this evaluation to a method within the TS_x_TC_y_Model.
+Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback arrives within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation or delegate this evaluation to a method within the TS_x_TC_y_Model.
 
 # Logging
 
@@ -40,11 +40,11 @@ TCs usually have a number of protocol sequences, test evaluation logic, data gen
 
 Callbacks are called asynchronously, but have to be evaluated by the TC. The test case writer has to decide whether to use polling, semaphore etc... to synchronize and evaluate the callbacks with the TC logic. The mechanism of how the synchonisation works should not appear in the TCs, but should be in a method in the TS_x_TC_y_Model where it can be maintained or changed independently of the TCs themselves.
 
-The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, do the test and get the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for methods that cover the sequences required or whether it is necessary to add methods to cover any new sequences required.
+The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, to do the test and to get the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for existing methods that cover the sequences required or whether it is necessary to add methods to cover any new sequences required.
 
 ## Test Case Parameters
 
-As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain customer specific data values which are necessary for the TC to run correctly.
+As of this time of writing it is not clear how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain customer specific data values which are necessary for the TC to run correctly.
 
 ## Test Case Variables
 
