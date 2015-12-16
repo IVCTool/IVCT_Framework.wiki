@@ -6,5 +6,6 @@ Topics that might be adressed in the future to make the framework more comfortab
 * gradle based runtime configurations (it should be possible to create launch configurations for eclipse from within the gradle build)
 * Use AMQP instead of JMS
 * use some plugin mechanism for loading test case classes over special classloader
+* Interoperability Badge based test case selection
 
 
