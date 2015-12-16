@@ -10,6 +10,9 @@ After setting up the classpath and starting the JMSTestRunner, you open the webf
 By receiving this message, the JMSTestRunner will instantiate the test case and execute it.
 
 ### Open ActiveMQ console and select "Manage ActiveMQ Broker"
+
+Access the running activeMQ service with a web browser, by opening the page http://localhost:8161 (Login/Passw: admin/admin). You need to login to see the menu with links to topics, subscribers, etc.
+
 ![](images/activeMQ_001.PNG)
 ### Login (admin/admin)
 ![](images/activeMQ_002.PNG)
