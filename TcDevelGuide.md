@@ -44,7 +44,9 @@ The starting point of writing TCs is to have a collection of test purposes. Each
 
 ## Test Case Parameters
 
-As of this time of writing it is not clear how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain customer specific data values which are necessary for the TC to run correctly.
+As of this time of writing it is not clear how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain SUT specific data values which are necessary for the TC to run correctly.
+
+There are two types of parameters: 1) those that are SUT specific (eg. name of SUT federate) and 2) those that are test system specific (eg. name of TC federate). The testsystem spcific data should be handled in a consistent manner throughout the test suites.
 
 ## Test Case Variables
 
