@@ -18,15 +18,15 @@ Callbacks are received by adding methods with the same HLA signature to the TS_x
 
 Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback arrives within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation or delegate this evaluation to a method within the TS_x_TC_y_Model.
 
-# Logging
+## Logging
 
 The test system uses the SLF4J to log the TC and protocol data. The test system uses logback to send the log data via a JMS bus to a central log management component. The log data is distributed to various files according to the type of data. The verdicts are collected and written to a test session summary.
 
-# Test Case
+## Test Case
 
 A test case is derived from AbstractTestCase which enforces the ISO 9646 concept of preamble, test_body and postamble. In the preambleAction the protocol sequence and data to bring the SUT into the state required for the test purpose is specified. In the performTest is the sequence and data to test the purpose of the TC. In the postambleAction is the sequence and data to bring the SUT back into a stable state.
 
-# Test Results
+## Test Results
 
 If all three phases of the TC (preamble, test_body and postamble) occur without error, then a TC is determined to be PASSED. If an error occurs in the test_body and the test purpose was not met, the verdict shall be FAILED else if some other error occurs, the verdict shall be INCONCLUSIVE. If an error occurs in preamble or postamble the verdict shall be INCONCLUSIVE. A text message should be included in the verdict in case of FAILED or INCONCLUSIVE. The test system shall record all the verdicts of a test session and make a summary of the verdicts and corresponding text messages.
 
