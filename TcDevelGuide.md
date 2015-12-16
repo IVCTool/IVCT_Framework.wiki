@@ -58,7 +58,7 @@ When writing a test suite, the same logic for handling a sequence of services or
 
 ## Test Case Coding
 
-Using a TC template as basis for the TC, the TC writer should add the text of the test purpose the beginning of the TC execution so that this appears in the log file for the TC. 
+Using a TC template as basis for the TC, the TC writer should add the text of the test purpose at the beginning of the TC execution so that this appears in the log file for the TC. 
 
 The TC writer should decide what send services (with data), receiving callbacks and received services (with data) evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the the phases: preamble, test_body and postamble. At various points in the TC execution it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC execution.
 
