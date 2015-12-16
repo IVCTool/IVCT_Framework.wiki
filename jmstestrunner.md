@@ -8,3 +8,9 @@ If you are using eclipse you can simply add the eclipse-project containing the t
 
 After setting up the classpath and starting the JMSTestRunner, you open the webfrontend of activemq and navigate to Queues. There you should find a "commands" queue. By clicking on "Send to" a window will open where you can type in the classname of the TestCase (e.g. de.fraunhofer.iosb.tc_helloworld.TC0001).
 By receiving this message, the JMSTestRunner will instantiate the test case and execute it.
+
+![](images/activeMQ_001.PNG)
+![](images/activeMQ_002.PNG)
+![](images/activeMQ_003.PNG)
+![](images/activeMQ_004.PNG)
+![](images/activeMQ_005.PNG)
