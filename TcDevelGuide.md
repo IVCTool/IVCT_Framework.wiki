@@ -1,6 +1,6 @@
 # Overview
 
-A test case (TC) is a program designed to test a certain aspect of a communication protocol. The aspect to be tested is described by a test purpose. The task of a TC writer is to write a TC program that performs the test specified by a test purpose. To be able to write these TC programs it is necessary to understand the environment in which the TC program runs. The rest of this guide will describe the test system architecture, how logging is used and how to create TCs.
+A test case (TC) is a program designed to test a certain aspect of a communication protocol. The aspect to be tested is described by a test purpose. The task of a TC writer is to write a program that performs the test specified by a test purpose. To be able to write these programs it is necessary to understand the environment in which the TC program runs. The rest of this guide will describe the test system architecture, how logging is used and how to create TCs.
 
 # Test System Architecture
 
@@ -8,7 +8,7 @@ The test system is designed to support the TC writer by automatically logging al
 
 The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "<method name> not implemented".
 
-The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks.
+The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
 The automatic federateAmbassador logging is achieved by using an extra logging federateAmbassador (IVCT_LoggingFederateAmbassador) whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the TS_x_TC_y_Model. The RTI will call the IVCT_LoggingFederateAmbassador and it will forward the call to the TS_x_TC_y_Model.
 
@@ -24,11 +24,11 @@ The test system uses the SLF4J to log the TC and protocol data. The test system 
 
 # Test Case
 
-A test case is derived from AbstractTestCase which enforces the ISO 9646 concept of preamble, test_body and postamble. In the preambleAction the protocol sequence and data to bring the SUT into the state requied for the test purpose is specified. In the performTest is the sequence and data to test the purpose of the TC. In the postambleAction is the sequence and data to bring the SUT back into a stable state.
+A test case is derived from AbstractTestCase which enforces the ISO 9646 concept of preamble, test_body and postamble. In the preambleAction the protocol sequence and data to bring the SUT into the state required for the test purpose is specified. In the performTest is the sequence and data to test the purpose of the TC. In the postambleAction is the sequence and data to bring the SUT back into a stable state.
 
 # Test Results
 
-If all three phases of the TC (preamble, test_body and postamle) occur without error, then a TC is determined to be PASSED. If an error occurs in the test_body and the test purpose was not met, the verdict will be FAILED else if some other error occurs, the verdict will be INCONCLUSIVE. If an error occurs in preamble or postamble the verdict shall be INCONCLUSIVE. A text message should be included in the verdict in case of FAILED or INCONCLUsive. The test system shall record all the verdicts of a test session and make a summary of the verdicts and corresponding text messages.
+If all three phases of the TC (preamble, test_body and postamble) occur without error, then a TC is determined to be PASSED. If an error occurs in the test_body and the test purpose was not met, the verdict shall be FAILED else if some other error occurs, the verdict shall be INCONCLUSIVE. If an error occurs in preamble or postamble the verdict shall be INCONCLUSIVE. A text message should be included in the verdict in case of FAILED or INCONCLUSIVE. The test system shall record all the verdicts of a test session and make a summary of the verdicts and corresponding text messages.
 
 # Quick Guide to writing Test Cases
 
@@ -40,15 +40,15 @@ TCs usually have a number of protocol sequences, test evaluation logic, data gen
 
 Callbacks are called asynchronously, but have to be evaluated by the TC. The test case writer has to decide whether to use polling, semaphore etc... to synchronize and evaluate the callbacks with the TC logic. The mechanism of how the synchonisation works should not appear in the TCs, but should be in a method in the TS_x_TC_y_Model where it can be maintained or changed independently of the TCs themselves.
 
-The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, doing the test and getting the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for methods that cover the sequences required or whether it is sensible to add methods to cover any new sequences required.
+The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, do the test and get the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for methods that cover the sequences required or whether it is necessary to add methods to cover any new sequences required.
 
 ## Test Case Parameters
 
-As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located or where log files have to be written.
+As of this point of writing it is not known how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain customer specific data values which are necessary for the TC to run correctly.
 
 ## Test Case Variables
 
-There are several ways to handle variables within the test cases: explicitly in each TC, in an extra class to hold all TC variables or within the TS_x_TC_y_Model as public variables. The test case writer has to decide which way is the easiest to use. Each test suite can handle these TC variables differently if desired.
+There are several ways to handle variables within the test cases: explicitly in each TC, in an extra class to hold all TC variables or within the TS_x_TC_y_Model as public variables. The test case writer has to decide which way is the best to use. Each test suite can handle these TC variables differently if desired, but there is an obvious advantage if one style is used in all TCs: it is easier for all TC readers / verifiers  to understand any TC.
 
 ## Test Case Methods
 
@@ -58,9 +58,9 @@ When writing a test suite, the same logic for handling a sequence of services or
 
 Using a TC template as basis for the TC, the TC writer should add the text of the test purpose the beginning of the TC execution so that this appears in the log file for the TC. 
 
-The TC writer should decide what services with data, receiving callbacks and evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the the phases: preamble, test_body and postamble. At various points in the TC it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC.
+The TC writer should decide what send services (with data), receiving callbacks and received services (with data) evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the the phases: preamble, test_body and postamble. At various points in the TC execution it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC execution.
 
-## Test Case Constructs
+## Test Case Loops
 
 It may be interesting to have a loop in the TC to do the same sequences in the test_body with different data values. The TC should be stopped upon upon detecting an error and the verdict message should include the index value of the loop when the error occurred.
 
