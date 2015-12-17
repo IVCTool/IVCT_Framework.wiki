@@ -11,5 +11,5 @@ This will be the place for all framework and test cases developers to get inform
 * [[Configuration of the Logging|LogConfiguration]]
 * [[Reading and understanding Test Case logfiles]]
 * [[Starting the Testcases using the JMSTestRunner|jmstestrunner]]
-* [[Future enhancements |futureenhancements]]
 * [[Test Case Development Guide|TcDevelGuide]]
+* [[Future enhancements |futureenhancements]]
