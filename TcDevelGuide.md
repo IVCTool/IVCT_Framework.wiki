@@ -8,7 +8,7 @@ The test system is designed to support the TC writer by automatically logging al
 
 ![TC class diagram](images/IVCT IEEE1516.png)
 
-The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "<method name> not implemented".
+The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "_method name_ not implemented".
 
 The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
@@ -48,7 +48,7 @@ The starting point of writing TCs is to have a collection of test purposes. Each
 
 As of this time of writing it is not clear how a test case will get parameters such as federation name, customer name etc. from the test control system. This information can be used to parameterize the TC or specify where customer config files are located. Some parameters may contain SUT specific data values which are necessary for the TC to run correctly.
 
-There are two types of parameters: 1) those that are SUT specific (eg. name of SUT federate) and 2) those that are test system specific (eg. name of TC federate). The testsystem spcific data should be handled in a consistent manner throughout the test suites.
+There are two types of parameters: 1) those that are SUT specific (e.g. name of SUT federate) and 2) those that are test system specific (e.g. name of TC federate). The test system specific data should be handled in a consistent manner throughout the test suites.
 
 ## Test Case Variables
 
@@ -56,15 +56,15 @@ There are several ways to handle variables within the test cases: explicitly in 
 
 ## Test Case Methods
 
-When writing a test suite, the same logic for handling a sequence of services or evaluation may required for more than one TC. In such a case a method to handle this logic should be added to the TS_x_TC_y_Model. These methods should be written in a straight-forward manner so that they can be verified easily since they constitute put of a TC.
+When writing a test suite, the same logic for handling a sequence of services or evaluation may be required for more than one TC. In such a case a method to handle this logic should be added to the TS_x_TC_y_Model. These methods should be written in a straight-forward manner so that they can be verified easily since they constitute put of a TC.
 
 ## Test Case Coding
 
 Using a TC template as basis for the TC, the TC writer should add the text of the test purpose at the beginning of the TC execution so that this appears in the log file for the TC. 
 
-The TC writer should decide what send services (with data), receiving callbacks and received services (with data) evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the the phases: preamble, test_body and postamble. At various points in the TC execution it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC execution.
+The TC writer should decide what send services (with data), receiving callbacks and received services (with data) evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the phases: preamble, test_body and postamble. At various points in the TC execution it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC execution.
 
 ## Test Case Loops
 
-It may be interesting to have a loop in the TC to do the same sequences in the test_body with different data values. The TC should be stopped upon upon detecting an error and the verdict message should include the index value of the loop when the error occurred.
+It may be interesting to have a loop in the TC to do the same sequences in the test_body with different data values. The TC should be stopped upon detecting an error and the verdict message should include the index value of the loop when the error occurred.
 
