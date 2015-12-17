@@ -72,15 +72,17 @@ If all three phases of the TC (preamble, test_body and postamble) occur without 
 
 # Quick Guide to writing Test Cases
 
-## Test Suite Specific Model
+## Test Purposes
 
-It should be pointed out that using the methods from the TS_x_TC_y_Model are equivalent to explicitly using the services those in a TC. A well-designed test suite will place the methods that non-trivial and are used by more than one TC into the TS_x_TC_y_Model. The TS_x_TC_y_Model is derived from the IVCT_BaseModel which contains e.g. the initiateRti and terminateRti methods to use in most HLA protocol test cases.
+The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, to do the test and to get the SUT back into a stable state. A good knowledge of the protocol to be tested is necessary to specify the sequences of requests and responses required to perform the test. The TC writer should also check the TS_x_TC_y_Model for existing methods that cover the sequences required since that lessens the effort to implement the TC.
+
+## TS_x_TC_y_Model (Test Suite Specific Model)
+
+It should be pointed out that using the methods from the TS_x_TC_y_Model are equivalent to explicitly using the services in a TC. A well-designed test suite will place the methods that non-trivial and are used by more than one TC into the TS_x_TC_y_Model. The TS_x_TC_y_Model is derived from the IVCT_BaseModel which contains e.g. the initiateRti and terminateRti methods to use in most HLA protocol test cases.
 
 TCs usually have a number of protocol sequences, test evaluation logic, data generation etc... in common. These can be programmed once and placed in the TS_x_TC_y_Model for use by any TC in the test suite. The bundling of initiateRTI and terminateRTI sequences in the IVCT_BaseModel is a good example of this kind of code. All HLA services and any necessary program logic are available in the TS_x_TC_y_Model. It should be noted however that the TS_x_TC_y_Model is most useful and maintainable when the methods and code are straight-forward and well-documented.
 
 Callbacks are called asynchronously, but have to be evaluated by the TC. The test case writer has to decide whether to use polling, semaphore etc... to synchronize and evaluate the callbacks with the TC logic. The mechanism of how the synchonisation works should not appear in the TCs, but should be in a method in the TS_x_TC_y_Model where it can be maintained or changed independently of the TCs themselves.
-
-The starting point of writing TCs is to have a collection of test purposes. Each test purpose should lead to writing one TC. A TC writer will then determine the protocol sequences (and data) required to get the SUT into the state required for testing, to do the test and to get the SUT back into a stable state. The TC writer should check the TS_x_TC_y_Model for existing methods that cover the sequences required or whether it is necessary to add methods to cover any new sequences required.
 
 ## Test Case Parameters
 
