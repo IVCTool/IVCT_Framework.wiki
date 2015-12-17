@@ -8,21 +8,31 @@ The test system is designed to support the TC writer by automatically logging al
 
 ![TC class diagram](images/IVCT IEEE1516.png)
 
-The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "_method name_ not implemented".
+## TS_x_TC_y_Model
+
+The test suite specific library (TS_x_TC_y_Model) is a crucial component used by the TC to handle HLA services and data. The TS_x_TC_y_Model has a reference to an extra logging RTIambassdor which is called for all HLA services. The TS_x_TC_y_Model itself is a federateAmbassador which receives any callback calls explicitly implemented with the relevant HLA method signatures, any calls that are not implemented are handled by the IVCT_NullFederateAmbassador and are logged "_method name_ not implemented". All callback services are logged by an extra logging federateAmbassador before being sent to the TS_x_TC_y_Model. The TS_x_TC_y_Model will be programmed to store any relevant data (may be from requests or callbacks) within the TS_x_TC_y_Model. The storage of data may become very complex depending on the protocol. The data should be stored in such a way that it can be easily located and evaluated at a later point in time.
+
+## IVCT_RTIambassador
 
 The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
+The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method with the same HLA signature should be added to the TS_x_TC_y_Model. This method shall store the data in in a manner that will allow easy retrieval at a later point in time.
+
+## IVCT_LoggingFederateAmbassador
+
 The automatic federateAmbassador logging is achieved by using an extra logging federateAmbassador (IVCT_LoggingFederateAmbassador) whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the TS_x_TC_y_Model. Thus the RTI will call the IVCT_LoggingFederateAmbassador and it will in turn forward the call to the TS_x_TC_y_Model.
 
-The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method of the same HLA signature should be added to the TS_x_TC_y_Model. This method will be programmed to store any relevant data within the TS_x_TC_y_Model and then call the IVCT_RTIambassador.
+## Callbacks
 
 Callbacks are received by adding methods with the same HLA signature to the TS_x_TC_y_Model. The required data is then stored as necessary within the TS_x_TC_y_Model for use in the test case. Data retrieval methods should also be added to the TS_x_TC_y_Model to avoid any accidental corruption of the stored data.
 
-Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback arrives within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation or delegate this evaluation to a method within the TS_x_TC_y_Model.
+Callbacks are asynchronous calls and thus require some mechanism to check if a particular callback has been received. There are several ways this can be done: i) set a flag within the TS_x_TC_y_Model to false, then call a RTI method and poll the TS_x_TC_y_Model to check if the particular callback has set the flag to true ii) use a semaphore which is waited on in the test case and is released when a specific callback arrives within the TS_x_TC_y_Model. Afterwards the TC has to retrieve the data received from the TS_x_TC_y_Model for evaluation within the TC or delegate this evaluation to a method within the TS_x_TC_y_Model. The method may also be written that waiting and evaluation occuer within this one method.
 
 ## Logging
 
 The test system uses the SLF4J to log the TC and protocol data. The test system uses logback to send the log data via a JMS bus to a central log management component. The log data is distributed to various files according to the type of data. The verdicts are collected and written to a test session summary.
+
+The log level (info, error, warning etc.) may have to be adjusted for certain HLA services where the frequency of calls and amount of logging text is exceeds the logging resources or that logging the calls may be optimized or ignored if only some or no information is required.
 
 ## Test Case
 
