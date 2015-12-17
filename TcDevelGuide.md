@@ -16,7 +16,9 @@ The test suite specific library (TS_x_TC_y_Model) is a crucial component used by
 
 The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purposes are to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
-The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. An HLA service call in the TC can either call the IVCT_RTIambassador directly from the test case if no data needs to be stored within the TS_x_TC_y_Model or if any data needs to be stored within the TS_x_TC_y_Model, then a method with the same HLA signature should be added to the TS_x_TC_y_Model. This method shall store the data in in a manner that will allow easy retrieval at a later point in time.
+The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. A required HLA service call in the TC can either:
+* if no data needs to be stored within the TS_x_TC_y_Model, call the IVCT_RTIambassador directly 
+* if any data needs to be stored within the TS_x_TC_y_Model, then a method with the same HLA signature should be added to the TS_x_TC_y_Model. This method shall store the data and call the IVCT_RTIambassador
 
 ## IVCT_LoggingFederateAmbassador
 
