@@ -14,7 +14,7 @@ Serves as a base class for a IVCT federate ambassador. The default behaviour for
 
 ## IVCT_BaseModel
 
-This is a base class to specify the how the generic TC library is to be used. The IVCT_BaseModel specifies how the TC library interfaces to the HLA services.
+This is a base class to specify the how the generic TC library interface to other modules. The IVCT_BaseModel specifies how the TC library interfaces to the HLA services and contains some generic methods to initiate and terminate the federate membership in the federation.
 
 ## IVCT_RTIambassador
 
