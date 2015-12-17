@@ -14,11 +14,11 @@ Serves as a base class for a IVCT federate ambassador. The default behaviour for
 
 ## IVCT_BaseModel
 
-This is a base class to specify the how the generic TC library interface to other modules. The IVCT_BaseModel specifies how the TC library interfaces to the HLA services and contains some generic methods to initiate and terminate the federate membership in the federation.
+This is a base class to specify the how the generic TC library interfaces to other modules. The IVCT_BaseModel specifies how the TC library interfaces to the HLA services and contains some generic methods to initiate and terminate the federate membership in the federation.
 
 ## IVCT_RTIambassador
 
-The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purpose is to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a test case HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
+The automatic RTIambassdor logging is achieved by using the IVCT_RTIambassador whose only purpose is to do the logging of the HLA services and parameters, and forward these services to the real RTIambassdor. Thus a HLA service call will be made to the IVCT_RTIambassador which then performs its tasks and forwards the service.
 
 The IVCT_RTIambassador is available within the TC and also within the TS_x_TC_y_Model. A required HLA service call in the TC can either:
 * if no data needs to be stored within the TS_x_TC_y_Model, call the IVCT_RTIambassador directly 
@@ -30,7 +30,7 @@ The automatic federateAmbassador logging is achieved by using an extra logging f
 
 ## IVCT_AbstractTestCase
 
-The IVCT_AbstractTestCase is the base class for conformance TCs specified according to ISO 9646 and have the three phases: preamble, test_body and postamble. The test case will issue a verdict at the end of the TC execution.
+The IVCT_AbstractTestCase is the base class for conformance TCs specified according to ISO 9646 and have the three phases: preamble, test_body and postamble. The TC will issue a verdict at the end of the TC execution.
 
 There are other kinds of TCs which are suitable for integration support that observe a particular aspect of an HLA application over many cycles and detects any issues. It has to be determined whether another abstract test case is required or this one can be used with certain interpretations of TC phases and verdicts.
 
