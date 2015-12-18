@@ -80,12 +80,17 @@ The starting point of writing TCs is to have a collection of test purposes. Each
 
 To help organize and select TCs, it is very useful to have a naming scheme for TCs. Some ideas for classification are testing valid behaviour, invalid behaviour or stress tests. Another classification could be service group. Thus a possible naming scheme could be (only an example):
 
-   T00000
-   ||||||
-   ||||----> running number  (2 digits)
-   ||------> service group   (2 digits)
-   |-------> test type       (1 digit)
-   --------> T for test case (1 digit)
+`T00000`
+
+`||||||`
+
+`||||----> running number  (2 digits)`
+
+`||------> service group   (2 digits)`
+
+`|-------> test type       (1 digit)`
+
+`--------> T for test case (1 digit)`
 
 A good nomenclature helps identify TCs and automatically select TCs, thus it should be considered before writing any TCs. Different test suites can have widely differing naming schemes depending on the nature of the service protocol. The naming scheme is an essential part of the documentation of the test suite.
 
@@ -107,17 +112,17 @@ There are two types of parameters: 1) those that are SUT specific (e.g. name of 
 
 There are several ways to handle variables within the test cases: explicitly in each TC, in an extra class to hold all TC variables or within the TS_x_TC_y_Model as public variables. The test case writer has to decide which way is the best to use. Each test suite can handle these TC variables differently if desired, but there is an obvious advantage if one style is used in all TCs: it is easier for all TC readers / verifiers to understand any TC.
 
-## Test Case Methods
-
-When writing a test suite, the same logic for handling a sequence of services or evaluation may be required for more than one TC. In such a case a method to handle this logic should be added to the TS_x_TC_y_Model. These methods should be written in a straight-forward manner so that they can be verified easily since they constitute put of a TC.
-
 ## Test Case Coding
 
 Using a TC template as basis for the TC, the TC writer should add the text of the test purpose at the beginning of the TC execution so that this appears in the log file for the TC. 
 
 The TC writer should decide what send services (with data), receiving callbacks and received services (with data) evaluation are needed to implement the test purpose. The TC writer will program the TC using a combination of explicit TC sequences and methods from the TS_x_TC_y_Model to perform these sequences. These services have to be distributed to the phases: preamble, test_body and postamble. At various points in the TC execution it will be necessary to wait for callbacks from the SUT and evaluate these before continuing with the TC execution.
 
-## Test Case Loops
+### Test Case Methods
+
+When writing a test suite, the same logic for handling a sequence of services or evaluation may be required for more than one TC. In such a case a method to handle this logic should be added to the TS_x_TC_y_Model. These methods should be written in a straight-forward manner so that they can be verified easily since they constitute put of a TC.
+
+### Test Case Loops
 
 It may be interesting to have a loop in the TC to do the same sequences in the test_body with different data values. The TC should be stopped upon detecting an error and the verdict message should include the index value of the loop when the error occurred.
 
