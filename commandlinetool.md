@@ -13,9 +13,9 @@ A new test suite should not mean any code changes to this tool: a new test suite
 
   `<pathNames>`
 
-  `<sutDir>C:\IVCT\sutFolder</sutDir>`
+  `<sutDir>C:\IVCT\SutFolder</sutDir>`
 
-  `<testSuites>C:\IVCT\testSuitesFolder</testSuites>`
+  `<testSuites>C:\IVCT\TestSuitesFolder</testSuites>`
 
   `</pathNames>`
 
@@ -104,7 +104,7 @@ There are two threads:
 
     `"testCaseId": "T0001",`
 
-    `"parameterFile": "C:\\IVCTdata\\SUT01\\parameter.xml"`
+    `"parameterFile": "C:\\IVCT\SutFolder\\SUT01\\parameter.xml"`
 
 `}`
 
