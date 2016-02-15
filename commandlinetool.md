@@ -57,13 +57,19 @@ There are two threads:
 # Appendix
 ## JSON Examples
 
-{
-    "commandType": "startTestCase",
-    "testCaseId": "T0001",
-    "parameterFile": "C:\\IVCTdata\\SUT01\\parameter.xml"
-}
+`{`
 
-{
-    "commandType": "abortTestCase"
-}
+    `"commandType": "startTestCase",`
+
+    `"testCaseId": "T0001",`
+
+    `"parameterFile": "C:\\IVCTdata\\SUT01\\parameter.xml"`
+
+`}`
+
+`{`
+
+    `"commandType": "abortTestCase"`
+
+`}`
 
