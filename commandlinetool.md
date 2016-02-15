@@ -4,6 +4,53 @@ To accept requests from the IVCT operator and send them to JMS bus via the IVCT 
 ## Configuration
 The tool reads the global variable _IVCT_HOME_ to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
+
+### Example: IVCTconfig.xml
+
+`<?xml version="1.0" encoding="UTF-8"?>`
+
+`<ivctConfig>`
+
+  `<pathNames>`
+
+  `<sutDir>C:\IVCT\sutFolder</sutDir>`
+
+  `<testSuites>C:\IVCT\testSuitesFolder</testSuites>`
+
+  `</pathNames>`
+
+`</ivctConfig>`
+
+### Example: IVCTtestsuites.xml
+
+`<?xml version="1.0" encoding="UTF-8"?>`
+
+`<ivctConfig>`
+
+  `<testSuites>`
+
+    `<testSuite>`
+
+      `<name>TS_HelloWorld</name>`
+
+    `</testSuite>`
+
+    `<testSuite>`
+
+      `<name>TS_NETN_2.0</name>`
+
+    `</testSuite>`
+
+    `<testSuite>`
+
+      `<name>TS_RPR_FOM_2.0</name>`
+
+    `</testSuite>`
+
+  `</testSuites>`
+
+`</ivctConfig>`
+
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 ## Commands
@@ -13,13 +60,14 @@ Set the name of the test suite (e.g. TS_HelloWorld) internally. The commands inv
 Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. Log files will state that a conformance test was performed.
 ### Unset Conformance Test
 Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. Log files will state that the tests do not meet the conformance test standard.
+### Add SUT
+Create a SUT specific folder to hold the SUT specific parameter files, log files etc. …
+### List SUTs
+Give the list of SUT specific folders currently available.
+### Delete SUT
+Delete the SUT specific folder only after a warning that when the command is completed the files are no longer available to the IVCT tool. Allow the IVCT operator to abort the command after reading the warning.
 ### Start Test Case
-Accept test case name from user and send it to the JMS bus via the IVCT Commander in order to start a specific test case for a specific SUT.
-There are two concepts to consider:
-1.	A known folder is used for every SUT
-2.	For each SUT, a folder is created to store the SUT specific files
-If a known folder is used, the IVCT operator must take care that the current SUT files are loaded to this folder. The IVCT operator only needs to enter the test case name in order to execute the test case. The receiving module only needs to extract the test case name from the JMS message and start the test case.
-If an SUT specific folder is used, the IVCT operator must be able to enter both the SUT name and the test case name in order to execute the test case. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
+Accept test case name from user and send it to the JMS bus via the IVCT Commander in order to start a specific test case for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
 At the end of the test case the verdict should be displayed.
 ### Start Test Schedule
 Same logic as with Start Test Case, except that the name of a schedule of test cases is used. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
@@ -41,13 +89,6 @@ Get logging information from the JMS and display it in the command line tool.
 Stop displaying the logging information from the JMS.
 ### Help
 A list of available commands and parameters will be shown.
-The following commands only apply when SUT specific folders are used
-### Add SUT
-Create a SUT specific folder to hold the SUT specific parameter files, log files etc. …
-### List SUTs
-Give the list of SUT specific folders currently available.
-### Delete SUT
-Delete the SUT specific folder only after a warning that when the command is completed the files are no longer available to the IVCT tool. Allow the IVCT operator to abort the command after reading the warning.
 
 # Internal Structure
 There are two threads:
