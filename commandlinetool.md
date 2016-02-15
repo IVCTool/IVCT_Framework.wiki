@@ -1,8 +1,8 @@
 # Command Line Tool
 ## Purpose
-To accept requests from the IVCT operator and send them to JMS bus via the IVCT Commander, and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is open for other uses and allows for either a more sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
+To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Configuration
-The tool reads the global variable _IVCT_HOME_ to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
+The tool reads the global variable _IVCT_HOME_ to locate its configuration file. The tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
 
 ### Example: IVCTconfig.xml
@@ -57,9 +57,9 @@ The tool should display information that helps the IVCT operator to follow the t
 ### Set Test Suite
 Set the name of the test suite (e.g. TS_HelloWorld) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
 ### Set Conformance Test
-Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. Log files will state that a conformance test was performed.
+Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. The log files will state that a conformance test was performed.
 ### Unset Conformance Test
-Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. Log files will state that the tests do not meet the conformance test standard.
+Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
 ### Add SUT
 Create a SUT specific folder to hold the SUT specific parameter files, log files etc. …
 ### List SUTs
