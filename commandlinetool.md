@@ -1,8 +1,8 @@
-# Cmd Line Tool
+# Command Line Tool
 ## Purpose
-To accept requests from the IVCT operator and send them to JMS bus via the IVCT Commander, and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is open for use and allows for either a more sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
+To accept requests from the IVCT operator and send them to JMS bus via the IVCT Commander, and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is open for other uses and allows for either a more sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Configuration
-The tool read the global variable IVCT_HOME to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the IVCTconfig.xml configuration file. For example the testSuites path is the location where the test suite folders are located and where the IVCTtestsuites.xml file is found.
+The tool read the global variable _IVCT_HOME_ to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
@@ -46,7 +46,8 @@ Create a SUT specific folder to hold the SUT specific parameter files, log files
 Give the list of SUT specific folders currently available.
 ### Delete SUT
 Delete the SUT specific folder only after a warning that when the command is completed the files are no longer available to the IVCT tool. Allow the IVCT operator to abort the command after reading the warning.
-## Internal Structure
+
+# Internal Structure
 There are two threads:
 1.	A thread waiting to read user input. The user data will be parsed and checked for any errors before being passed to the IVCT Commander. The Help command can be dealt with locally.
 2.	A thread to receive data to display via the IVCT Commander from the JMS bus. The data will be displayed as received unless it required to format it otherwise.
