@@ -2,7 +2,7 @@
 ## Purpose
 To accept requests from the IVCT operator and send them to JMS bus via the IVCT Commander, and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is open for other uses and allows for either a more sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Configuration
-The tool read the global variable _IVCT_HOME_ to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
+The tool reads the global variable _IVCT_HOME_ to locate its configuration file. The  tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
@@ -28,15 +28,17 @@ Will abort the currently running test case. The verdict for the test case should
 ### Abort Test Schedule
 Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule.
 ### List Test Cases
-Provides a list of test cases which the IVCT operator can start. This list is specific to the test suite currently being used.
+Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### List Test Schedules
-Provides a list of test schedules which the IVCT operator can start. This list is specific to the test suite currently being used.
+Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
 ### List Test Suites
 Provides a list of test suites which the IVCT operator can choose.
 ### Set Log Level
 Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed.
 ### Display Log
-Get logging information from the JMS and display it in the command line tool. To stop the display it would be useful to react to a simple  <return>  or a  ‘.’  followed by a  <return>.
+Get logging information from the JMS and display it in the command line tool.
+### Undisplay Log
+Stop displaying the logging information from the JMS.
 ### Help
 A list of available commands and parameters will be shown.
 The following commands only apply when SUT specific folders are used
