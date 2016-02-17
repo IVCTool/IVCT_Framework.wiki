@@ -59,9 +59,15 @@ This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ a
 
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
+
+## Preparation
+In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the _TestSuitesFolder_ correctly installed and have at least one SUT in the _SutFolder_. After starting the IVCT, the installation can be checked by executing the following two commands: _listTestSuites_ and _listSUT_. Both commands should give a list of one or more items.
+
+It is necessary to set the name of a test suite and a SUT to be able to run any test cases or test suites.
+
 ## Commands
 ### Set Test Suite
-Set the name of the test suite (e.g. TS_HelloWorld) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
+Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
 ### Set Conformance Test
 Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. The log files will state that a conformance test was performed.
 ### Unset Conformance Test
