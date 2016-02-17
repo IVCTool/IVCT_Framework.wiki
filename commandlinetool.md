@@ -60,12 +60,8 @@ Set the name of the test suite (e.g. TS_HelloWorld) internally. The commands inv
 Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. The log files will state that a conformance test was performed.
 ### Unset Conformance Test
 Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
-### Add SUT
-Create a SUT specific folder to hold the SUT specific parameter files, log files etc. …
 ### List SUTs
 Give the list of SUT specific folders currently available.
-### Delete SUT
-Delete the SUT specific folder only after a warning that when the command is completed the files are no longer available to the IVCT tool. Allow the IVCT operator to abort the command after reading the warning.
 ### Start Test Case
 Accept test case name from user and send it to the JMS bus via the IVCT Commander in order to start a specific test case for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
 At the end of the test case the verdict should be displayed.
