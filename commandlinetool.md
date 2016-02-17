@@ -114,7 +114,7 @@ There are two threads:
 
     `"commandType": "startTestCase",`
 
-    `"testCaseId": "T0001",`
+    `"testCaseId": "de.fraunhofer.iosb.tc_helloworld.T0001",`
 
     `"parameterFile": "C:\\IVCT\SutFolder\\SUT01\\parameter.xml"`
 
