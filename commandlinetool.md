@@ -21,6 +21,10 @@ A new test suite should not mean any code changes to this tool: a new test suite
 
 `</ivctConfig>`
 
+The _SutFolder_ will be used to store the SUT specific information used during the test. The name of the SUT will be that of the name of SUT folder within the _SutFolder_.
+
+The _TestSuitesFolder_ contains the various test suites available. There is a configuration file within this folder to specify which test suites are eligible for use by the test system (see the _IVCTtestsuites.xml_ example below).
+
 ### Example: IVCTtestsuites.xml
 
 `<?xml version="1.0" encoding="UTF-8"?>`
@@ -51,6 +55,8 @@ A new test suite should not mean any code changes to this tool: a new test suite
 
 `</ivctConfig>`
 
+This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. Normally this file will only be changed when a new test suite is added to the system.
+
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 ## Commands
@@ -61,7 +67,7 @@ Set system into a restricted mode to reduce the IVCT operator’s control of the
 ### Unset Conformance Test
 Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
 ### List SUTs
-Give the list of SUT specific folders currently available.
+Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _SutFolder_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### Start Test Case
 Accept test case name from user and send it to the JMS bus via the IVCT Commander in order to start a specific test case for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
 At the end of the test case the verdict should be displayed.
