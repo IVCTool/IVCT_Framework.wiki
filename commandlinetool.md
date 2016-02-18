@@ -37,11 +37,15 @@ The _TestSuitesFolder_ contains the various test suites available. There is a co
 
       `<name>TS_HelloWorld</name>`
 
+      `<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
+
     `</testSuite>`
 
     `<testSuite>`
 
       `<name>TS_NETN_2.0</name>`
+
+      `<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
 
     `</testSuite>`
 
@@ -49,13 +53,15 @@ The _TestSuitesFolder_ contains the various test suites available. There is a co
 
       `<name>TS_RPR_FOM_2.0</name>`
 
+      `<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
+
     `</testSuite>`
 
   `</testSuites>`
 
 `</ivctConfig>`
 
-This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. Normally this file will only be changed when a new test suite is added to the system.
+This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name with the test case name make up the fully qualified name to start a test case. Normally this file will only need to be changed when a new test suite is added to the system.
 
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
