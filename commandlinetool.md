@@ -72,18 +72,18 @@ In order to use the IVCT and be able to execute commands (The commands are speci
 It is necessary to set the name of a test suite and a SUT to be able to run any test cases or test suites.
 
 ## Commands
+### List SUT
+Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _SutFolder_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
+### Set SUT
+Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before continuing with running any tests.
 ### List Test Suites
-Provides a list of test suites which the IVCT operator can choose.
+Provides a list of test suites which the IVCT operator can choose. The list of test suites available is dependent on the Conformance Statement of the SUT.
 ### Set Test Suite
 Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
 ### Set Conformance Test
 Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. The log files will state that a conformance test was performed.
 ### Unset Conformance Test
 Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
-### List SUT
-Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _SutFolder_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
-### Set SUT
-Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files.
 ### List Test Cases
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Case
