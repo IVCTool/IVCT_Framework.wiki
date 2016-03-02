@@ -75,7 +75,7 @@ It is necessary to set the name of a test suite and a SUT to be able to run any 
 ### List SUT
 Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _SutFolder_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### Set SUT
-Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before continuing with running any tests.
+Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before running any tests.
 ### List Test Suites
 Provides a list of test suites which the IVCT operator can choose. The list of test suites available is dependent on the Conformance Statement of the SUT.
 ### Set Test Suite
