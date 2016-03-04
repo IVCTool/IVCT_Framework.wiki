@@ -84,6 +84,12 @@ Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands i
 Start the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The log files will state that a conformance test was performed.
 ### Abort Conformance Test
 Abort the conformance test. Set system back into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
+### List Test Schedules
+Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
+### Start Test Schedule
+Same logic as with Start Test Case, except that the name of a schedule of test cases is used. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
+### Abort Test Schedule
+Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule.
 ### List Test Cases
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Case
@@ -91,18 +97,8 @@ Accept test case name from user and send it to the JMS bus via the IVCT Commande
 At the end of the test case the verdict should be displayed.
 ### Abort Test Case
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed.
-### List Test Schedules
-Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
-### Start Test Schedule
-Same logic as with Start Test Case, except that the name of a schedule of test cases is used. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
-### Abort Test Schedule
-Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule.
 ### Set Log Level
 Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed.
-### Display Log
-Get logging information from the JMS and display it in the command line tool.
-### Undisplay Log
-Stop displaying the logging information from the JMS.
 ### Quit
 End the command line program.
 ### Help
