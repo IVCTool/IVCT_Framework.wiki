@@ -80,10 +80,10 @@ Sets the name of the SUT within the IVCT in order to get the corresponding param
 Provides a list of test suites which the IVCT operator can choose. The list of test suites available is dependent on the Conformance Statement of the SUT.
 ### Set Test Suite
 Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
-### Set Conformance Test
-Set system into a restricted mode to reduce the IVCT operator’s control of the system. Provide a defined running order of the conformance test. The log files will state that a conformance test was performed.
-### Unset Conformance Test
-Set system into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
+### Start Conformance Test
+Start the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The log files will state that a conformance test was performed.
+### Abort Conformance Test
+Abort the conformance test. Set system back into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard.
 ### List Test Cases
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Case
