@@ -99,6 +99,8 @@ At the end of the test case the verdict should be displayed.
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed.
 ### Set Log Level
 Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed.
+### List Verdicts
+List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear as run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### Quit
 End the command line program.
 ### Help
