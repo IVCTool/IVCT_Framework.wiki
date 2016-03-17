@@ -112,23 +112,6 @@ There are two threads:
 2.	A thread to receive data to display via the IVCT Commander from the JMS bus. The data will be displayed as received unless it required to format it otherwise.
 
 # Appendix
-## JSON Examples
-
-`{`
-
-    `"commandType": "startTestCase",`
-
-    `"testCaseId": "de.fraunhofer.iosb.tc_helloworld.T0001",`
-
-    `"parameterFile": "C:\\IVCT\SutFolder\\SUT01\\parameter.xml"`
-
-`}`
-
-`{`
-
-    `"commandType": "abortTestCase"`
-
-`}`
 
 ## Installation
 
