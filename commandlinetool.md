@@ -130,3 +130,270 @@ There are two threads:
 
 `}`
 
+## Installation
+
+1) The global variable IVCT_HOME must be set to the location of the IVCTconfig.xml file. This file contains important values necessary to run the IVCT. A sample of this file is shown here:
+
+`<?xml version="1.0" encoding="UTF-8"?>`
+
+`<ivctConfig>`
+
+`<pathNames>`
+
+`<sutDir>H:\Projects\Hla\MSG-134\IVCTsuts</sutDir>`
+
+`<testSuites>H:\Projects\Hla\MSG-134\IVCTtestSuites</testSuites>`
+
+`</pathNames>`
+
+`</ivctConfig>`
+
+The sutDir is the root folder where the SUTs are located.
+The testSuites are where the testsuites and corresponding badges are located.
+
+2) The sutDir has the following structure:
+
+`sut1\testsuite1\TcParam.json`
+
+`sut1\testsuite2\TcParam.json`
+
+`sut2\testsuite1\TcParam.json`
+
+`sut2\testsuite2\TcParam.json`
+
+In a further development stage, the log files will also be stored for in the corresponding testsuite folder.
+
+3) The testSuites folder has the following structure:
+
+`IVCTtestsuites.xml`
+
+`TS_HelloWorld`
+
+`TS_NETN_2.0`
+
+`TS_RPR_FOM_2.0`
+
+The IVCTtestsuites.xml file has the following contents:
+
+`<?xml version="1.0" encoding="UTF-8"?>`
+
+`<ivctConfig>`
+
+`<testSuites>`
+
+`<testSuite>`
+
+`<name>TS_HelloWorld</name>`
+
+`<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
+
+`</testSuite>`
+
+`<testSuite>`
+
+`<name>TS_NETN_2.0</name>`
+
+`<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
+
+`</testSuite>`
+
+`<testSuite>`
+
+`<name>TS_RPR_FOM_2.0</name>`
+
+`<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
+
+`</testSuite>`
+
+`</testSuites>`
+
+`</ivctConfig>`
+
+This file serves as the official list of testsuites and provides the package name for the test cases in the test suite. The test scheduler does not internally know the package names for the test cases, thus this provides the way to provide the information.
+
+In the folders TS_HelloWorld, TS_NETN_2.0 and TS_RPR_FOM_2.0 are the testsuites which are lists of test cases corresponding to the IVCT Badges. The SUT Conformance Statement will state will Badges are supported and thus have to be run for the compliance test.
+
+
+
+## Run Environment for the TS_HelloWorld Testsuite
+
+(Path names are often example only - real values depend on the environment where the IVCT is installed)
+
+1) Require an RTI (see RTI documentation to install and start) to run the HLA federation.
+
+2) Require an Activemq Process to support the JMS communication. In the apache-activemq root folder, use the bin\activemq start command.
+
+3) Require an SUT, use the HelloWorld demo. Either start in Eclipse or in the folder TS_HelloWorld\HelloWorld\bin, use a command similar to:
+
+java -classpath .;"C:\Program Files\prti1516e\lib\prti1516e.jar" de.fraunhofer.iosb.helloworld.HelloWorld
+
+to start the program. A dialogue will then ask for host (RETURN means localhost), country name (enter A),
+initial population (RETURN means 100) and number of cycles (RETURN means 1000).
+
+4) Require the test case scheduler: start (Run As) in Eclipse TC/src/main/java/de.fraunhofer.iosb.testrunner.JMSTestRunner.java as a Java Application
+
+5) Require the CmdLineTool: start (Run As) in Eclipse UI/src/main/java/de.fraunhofer.iosb.ivct.CmdLineTool.java as a Java Application and continue by using the commands explained earlier in this document.
+
+## Sample Test Session
+
+A Test Session may look as follows: a command (**shown in bold**) is entered, "-->" means return the following value using the sample data available
+
+
+Command
+
+--> Response
+
+
+**h**
+
+`-->	listSUT (lsut) - list SUT folders`
+
+`setSUT (ssut) - set active SUT`
+
+`listTestSuites (lt) - list the available test suites`
+
+`setTestSuite (st) - set the name of the test suite to be used`
+
+`startConformanceTest (sct) - start conformance test`
+
+`abortConformanceTest (act) - abort conformance test`
+
+`listTestSchedules (lts) - list the available test schedules for the test suite`
+
+`startTestSchedule (sts) - start the named test schedule`
+
+`abortTestSchedule (ats) - abort the running test schedule`
+
+`listTestCases (ltc) - list the available test cases for the test suite`
+
+`startTestCase (stc) - start the named test case`
+
+`abortTestCase (atc) - abort the running test case`
+
+`setLogLevel (sll) - set the log level for logging - error, warning, debug, info`
+
+`listVerdicts (lv) - list the verdicts of the current session`
+
+`quit (q) - quit the program`
+
+`help (h) - display the help information`
+
+**lsut**
+
+`-->	The SUTs are:`
+
+`fed2`
+
+`fed1`
+
+**ssut fed2**
+
+`-->	{`
+
+`"commandType" : "setSUT",`
+
+`"sequence" : "4",`
+
+`"sut" : "fed2"`
+
+`}`
+
+**lt**
+
+`-->	TS_NETN_2.0`
+
+`TS_HelloWorld`
+
+`TS_RPR_FOM_2.0`
+
+**st TS_HelloWorld**
+
+`-->	{`
+
+`"commandType" : "setTestSuite",`
+
+`"sequence" : "5",`
+
+`"testSuiteName" : "TS_HelloWorld"`
+
+`}`
+
+**lts**
+
+`-->	Badge22`
+
+`Badge12`
+
+`Badge2`
+
+`Badge1`
+
+**sts Badge1**
+
+`-->	de.fraunhofer.iosb.tc_helloworld`
+
+`Start Test Case: TC0001`
+
+`{`
+
+`"commandType" : "startTestCase",`
+
+`"sequence" : "6",`
+
+`"testCaseId" : "de.fraunhofer.iosb.tc_helloworld.TC0001",`
+
+`"tcParam" : {`
+
+`"federationName" : "HelloWorld",`
+
+`"rtiHostName" : "localhost",`
+
+`"sutFederateName" : "A"`
+
+`}`
+
+`}`
+
+`The commandType name is: announceVerdict`
+
+`The test case name is: TC0001`
+
+`The test case verdict is: PASSED`
+
+`The test case verdict text is: ok`
+
+`de.fraunhofer.iosb.tc_helloworld`
+
+`Start Test Case: TC0002`
+
+`{`
+
+`"commandType" : "startTestCase",`
+
+`"sequence" : "7",`
+
+`"testCaseId" : "de.fraunhofer.iosb.tc_helloworld.TC0002",`
+
+`"tcParam" : {`
+
+`"federationName" : "HelloWorld",`
+
+`"rtiHostName" : "localhost",`
+
+`"sutFederateName" : "A"`
+
+`}`
+
+`}`
+
+`The commandType name is: announceVerdict`
+
+`The test case name is: TC0002`
+
+`The test case verdict is: PASSED`
+
+`The test case verdict text is: ok`
+
+`Test schedule finished: Badge1`
+
+The above expands the help command, lists the SUTs, sets the SUT fed2, lists the test suites, sets the test suite as TS_HelloWorld and starts the test schedule Badge1.
