@@ -21,9 +21,9 @@ A new test suite should not mean any code changes to this tool: a new test suite
 
 `</ivctConfig>`
 
-The _SutFolder_ will be used to store the SUT specific information used during the test. The name of the SUT will be that of the name of SUT folder within the _SutFolder_.
+The _sutDir_ will be used to store the SUT specific information used during the test. The name of the SUT will be that of the name of SUT folder within the _sutDir_.
 
-The _TestSuitesFolder_ contains the various test suites available. There is a configuration file within this folder to specify which test suites are eligible for use by the test system (see the _IVCTtestsuites.xml_ example below).
+The _testSuites_ contains the various test suites available. There is a configuration file within this folder to specify which test suites are eligible for use by the test system (see the _IVCTtestsuites.xml_ example below).
 
 ### Example: IVCTtestsuites.xml
 
@@ -61,19 +61,19 @@ The _TestSuitesFolder_ contains the various test suites available. There is a co
 
 `</ivctConfig>`
 
-This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name with the test case name make up the fully qualified name to start a test case. Normally this file will only need to be changed when a new test suite is added to the system.
+This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name together with the test case name make up the fully qualified name to start a test case. Normally this file will only need to be changed when a new test suite is added to the system.
 
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 
 ## Preparation
-In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the _TestSuitesFolder_ correctly installed and have at least one SUT in the _SutFolder_. After starting the IVCT, the installation can be checked by executing the following two commands: _listTestSuites_ and _listSUT_. Both commands should give a list of one or more items.
+In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listTestSuites_ and _listSUT_. Both commands should give a list of one or more items.
 
-It is necessary to set the name of a test suite and a SUT to be able to run any test cases or test suites.
+It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
 
 ## Commands
 ### List SUT
-Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _SutFolder_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
+Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _sutDir_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### Set SUT
 Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before running any tests.
 ### List Test Suites
@@ -100,7 +100,7 @@ Will abort the currently running test case. The verdict for the test case should
 ### Set Log Level
 Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed. **Not implemented yet.**
 ### List Verdicts
-List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear as run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
+List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### Quit
 End the command line program.
 ### Help
@@ -108,7 +108,9 @@ A list of available commands and parameters will be shown.
 
 # Internal Structure
 There are two threads:
+
 1.	A thread waiting to read user input. The user data will be parsed and checked for any errors before being passed to the IVCT Commander. The Help command can be dealt with locally.
+
 2.	A thread to receive data to display via the IVCT Commander from the JMS bus. The data will be displayed as received unless it required to format it otherwise.
 
 # Appendix
@@ -175,7 +177,7 @@ A command is shown in **shown in bold**, "-->" means the following value was ret
 
 
 
-An actual Test Session is shown below:
+An extract of an actual Test Session is shown below:
 
 **h**
 
