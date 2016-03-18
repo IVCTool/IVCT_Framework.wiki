@@ -81,13 +81,13 @@ Provides a list of test suites which the IVCT operator can choose. The list of t
 ### Set Test Suite
 Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
 ### Start Conformance Test
-Start the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The log files will state that a conformance test was performed. **Not implemented yet.**
+Starts the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The summary log files will state that a conformance test was performed. Once the conformance test has been run the ICVT automatically returns to the non-conformance mode. **Not implemented yet.**
 ### Abort Conformance Test
-Abort the conformance test. Set system back into an open mode to allow the IVCT operator to run test schedules and test cases in any order as needed. The log files will state that the tests do not meet the conformance test standard. **Not implemented yet.**
+Aborts the conformance test. Any summary log files generated will state that the tests do not meet the conformance test standard. Sets the system back into a non-conformance mode to allow the IVCT operator to run test schedules and test cases in any order as needed. **Not implemented yet.**
 ### List Test Schedules
 Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Schedule
-Same logic as with Start Test Case, except that the name of a schedule of test cases is used. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
+Accept a test schedule name from user and start specific test cases for a specific SUT. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
 ### Abort Test Schedule
 Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule. **Not implemented yet.**
 ### List Test Cases
