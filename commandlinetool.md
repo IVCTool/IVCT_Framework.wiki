@@ -67,7 +67,7 @@ This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ a
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 
 ## Preparation
-In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listTestSuites_ and _listSUT_. Both commands should give a list of one or more items.
+In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
 
 It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
 
