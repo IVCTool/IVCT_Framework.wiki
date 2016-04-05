@@ -162,9 +162,11 @@ java -classpath .;"C:\Program Files\prti1516e\lib\prti1516e.jar" de.fraunhofer.i
 to start the program. A dialogue will then ask for host (RETURN means localhost), country name (enter A),
 initial population (RETURN means 100) and number of cycles (RETURN means 1000).
 
-4) Require the test case scheduler: start (Run As) in Eclipse _TC/src/main/java/de.fraunhofer.iosb.testrunner.JMSTestRunner.java_ as a Java Application
+4) Require the LogSink module: (if not already completed, go to the folder LogSink\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked LogSink folder, go to bin folder and start the LogSink.bat file.
 
-5) Require the CmdLineTool: start (Run As) in Eclipse _UI/src/main/java/de.fraunhofer.iosb.ivct.CmdLineTool.java_ as a Java Application and continue by using the commands explained earlier in this document.
+5) Require the test case scheduler: (if not already completed, go to the folder TC\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked TC folder, go to bin folder and start the TC.bat file.
+
+6) Require the CmdLineTool: (if not already completed, go to the folder UI\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked UI folder, go to bin folder and start the UI.bat file. Continue by using the commands explained earlier in this document.
 
 ## Sample Test Session
 
