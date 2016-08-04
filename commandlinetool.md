@@ -2,8 +2,8 @@
 ## Purpose
 To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Configuration
-The tool reads the global variable _IVCT_TS_HOME_ to locate the test suite installation folder. The tool reads the global variable _IVCT_CONF_ to locate its configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
-A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
+The tool reads the global variable _IVCT_TS_HOME_ to locate the test suite source installation folders. The tool reads the global variable _IVCT_CONF_ to locate its configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite data folders are located and where the _IVCTtestsuites.xml_ file is found.
+A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites with the new test suite. Then adding the relevant data files for the new test suite which the IVCT tool reads to present to the user.
 
 ### Example: IVCTconfig.xml
 
@@ -73,7 +73,7 @@ This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ a
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 
 ## Preparation
-In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_TS_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
+In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_CONF_ and _IVCT_TS_HOME_ global variables, have the test suite source and data folders correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
 
 It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
 
@@ -127,7 +127,7 @@ There are three threads:
 
 ## Installation
 
-1) The global variable _IVCT_TS_HOME_ must be set to the folder where the test suites are located. The global variable _IVCT_CONF_ must be set to the location of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
+1) The global variable _IVCT_TS_HOME_ must be set to the folder where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.). The global variable _IVCT_CONF_ must be set to the location of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
 
 2) The _sutDir_ has the following structure:
 
