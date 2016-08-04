@@ -2,7 +2,7 @@
 ## Purpose
 To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Configuration
-The tool reads the global variable _IVCT_HOME_ to locate its configuration file. The tool gets any parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
+The tool reads the global variable _IVCT_TS_HOME_ to locate the test suite installation folder. The tool reads the global variable _IVCT_CONF_ to locate its configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite folders are located and where the _IVCTtestsuites.xml_ file is found.
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites.
 
 ### Example: IVCTconfig.xml
@@ -39,6 +39,8 @@ The _testSuites_ contains the various test suites available. There is a configur
 
       `<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
 
+      `<tsRunFolder>TS_HelloWorld\TS_HelloWorld\bin</tsRunFolder>`
+
     `</testSuite>`
 
     `<testSuite>`
@@ -46,6 +48,8 @@ The _testSuites_ contains the various test suites available. There is a configur
       `<name>TS_NETN_2.0</name>`
 
       `<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
+
+      `<tsRunFolder>TS_NETN_2.0\TS_NETN_2.0\bin</tsRunFolder>`
 
     `</testSuite>`
 
@@ -55,19 +59,21 @@ The _testSuites_ contains the various test suites available. There is a configur
 
       `<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
 
+      `<tsRunFolder>TS_RPR_FOM_2.0\TS_RPR_FOM_2.0\bin</tsRunFolder>`
+
     `</testSuite>`
 
   `</testSuites>`
 
 `</ivctConfig>`
 
-This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name together with the test case name make up the fully qualified name to start a test case. Normally this file will only need to be changed when a new test suite is added to the system.
+This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name together with the test case name make up the fully qualified name to start a test case. The _IVCT_TS_HOME_ + tsRunFolder describes the folder where the HLA federation XML files are located for the use by the test cases. This is used as the working folder of the test case. Normally this file will only need to be changed when a new test suite is added to the system.
 
 ## Status Information
 The tool should display information that helps the IVCT operator to follow the test session. This includes announcing that a test schedule is being started, a test schedule has finished, a test case is being started, the verdict when a test case has finished etc.
 
 ## Preparation
-In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
+In order to use the IVCT and be able to execute commands (The commands are specified below in more detail), it is necessary to set the _IVCT_TS_HOME_ global variable, have the test suites folder correctly installed and have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
 
 It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
 
@@ -101,23 +107,27 @@ Will abort the currently running test case. The verdict for the test case should
 Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed. **Not implemented yet.**
 ### List Verdicts
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
+### Status
+Displays currently available information about the test session e.g. SUT name, test suite name, test schedule / case name.
 ### Quit
 End the command line program.
 ### Help
 A list of available commands and parameters will be shown.
 
 # Internal Structure
-There are two threads:
+There are three threads:
 
 1.	A thread waiting to read user input. The user data will be parsed and checked for any errors before being passed to the IVCT Commander. The Help command can be dealt with locally.
 
 2.	A thread to receive data to display via the IVCT Commander from the JMS bus. The data will be displayed as received unless it required to format it otherwise.
 
+3.	A thread to process commands entered asynchronously. The main thread is thus free to accept a restricted range of commands.
+
 # Appendix
 
 ## Installation
 
-1) The global variable _IVCT_HOME_ must be set to the location of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
+1) The global variable _IVCT_TS_HOME_ must be set to the folder where the test suites are located. The global variable _IVCT_CONF_ must be set to the location of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
 
 2) The _sutDir_ has the following structure:
 
@@ -147,26 +157,46 @@ In the folders _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are the tests
 
 
 
-## Run Environment for the TS_HelloWorld Testsuite
+## Run Environment for the TS_HelloWorld Demo Testsuite
 
-(Path names are often example only - real values depend on the environment where the IVCT is installed)
+The assumption below is that the user has used the following sequence of gradlew commands to compile and install the IVCT test system and test suites:
+
+`gradlew clean`
+
+`gradlew cleanEclipse`
+
+`gradlew eclipse`
+
+`gradlew conpileJava`
+
+`gradlew install`
+
+`gradlew installDist`
+
+These commands lead to a folder structure that is described below. If a user wishes to use other tools or folder structure, he must be prepared to adjust the configuration to match. (Path names maybe an example only - real values depend on the environment where the IVCT is installed)
 
 1) Require an RTI (see RTI documentation to install and start) to run the HLA federation.
 
 2) Require an _Activemq_ Process to support the JMS communication. In the _apache-activemq_ root folder, use the _bin\activemq start_ command.
 
-3) Require an SUT, use the _HelloWorld_ demo. Either start in Eclipse or in the folder _TS_HelloWorld\HelloWorld\bin_, use a command similar to:
+3) Require an SUT, use the _HelloWorld_ demo. In the folder _TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin_, use the command:
 
-java -classpath .;"C:\Program Files\prti1516e\lib\prti1516e.jar" de.fraunhofer.iosb.helloworld.HelloWorld
+HelloWorld.bat
 
 to start the program. A dialogue will then ask for host (RETURN means localhost), country name (enter A),
 initial population (RETURN means 100) and number of cycles (RETURN means 1000).
 
-4) Require the LogSink module: (if not already completed, go to the folder LogSink\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked LogSink folder, go to bin folder and start the LogSink.bat file.
+4) Require the LogSink module: go to the folder _IVCT_Framework\LogSink\build\install\LogSink\bin_, use the command:
 
-5) Require the test case scheduler: (if not already completed, go to the folder TC\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked TC folder, go to bin folder and start the TC.bat file.
+LogSink.bat
 
-6) Require the CmdLineTool: (if not already completed, go to the folder UI\build\distributions select the *.tar or *.zip file as required and unpack the archive) In the unpacked UI folder, go to bin folder and start the UI.bat file. Continue by using the commands explained earlier in this document.
+to start the program.
+
+5) Require the CmdLineTool: go to the folder _IVCT_Framework\UI\build\install\UI\bin_, use the command:
+
+UI.bat file
+
+to start the program. Continue by using the commands explained earlier in this document.
 
 ## Sample Test Session
 
