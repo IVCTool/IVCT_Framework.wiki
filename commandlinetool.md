@@ -18,11 +18,11 @@ To accept requests from the IVCT operator, send them to JMS bus via the IVCT Com
 
 `gradlew installDist`
 
-3) The global variable _IVCT_HOME_ must be set to the test tool IVCT_Framework folder.
+3) The global variable _IVCT_HOME_ must be set to the path of test tool IVCT_Framework folder (inclusive).
 
-4) The global variable _IVCT_TS_HOME_ must be set to the folder where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
+4) The global variable _IVCT_TS_HOME_ must be set to the path where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
 
-5) The global variable _IVCT_CONF_ must be set to the location of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
+5) The global variable _IVCT_CONF_ must be set to the path of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
 
 6) The _sutDir_ has the following structure:
 
