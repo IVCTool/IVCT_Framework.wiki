@@ -72,7 +72,8 @@ to the classpath in the
 Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
 
 ## Configuration
-The tool reads the global variable _IVCT_TS_HOME_ to locate the installed test suite source folders. The tool reads the global variable _IVCT_CONF_ to locate its configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. For example the _testSuites_ path is the location where the test suite data folders are located and where the _IVCTtestsuites.xml_ file is found.
+The tool reads the global variable _IVCT_TS_HOME_ to locate the checked-out test suite source folders. The tool reads the global variable _IVCT_CONF_ to locate its _IVCTconfig.xml_ configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. The _IVCTconfig.xml_ configuration file must be edited to reflect the location of the folders installed: 1) the _sutDir_ is where the SUT specific files are located 2) the _testSuites_ path_ is the location where the test suite data folders are located and where the _IVCTtestsuites.xml_ file is found.
+
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites with the new test suite. Then adding the relevant data files for the new test suite which the IVCT tool reads to present to the user.
 
 ### Example: IVCTconfig.xml
