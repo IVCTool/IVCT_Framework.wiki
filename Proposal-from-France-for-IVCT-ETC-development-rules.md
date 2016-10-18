@@ -1,0 +1,31 @@
+# RTI compatibility
+The ETC must be developed and tested with both Pitch and MÄK RTI, last versions if possible.
+**Warning:** France has tested the compilation and execution with MÄK RTI, and some adjustments are required.
+
+## Overall ETC structure
+GitHub Repository name: Badge name.
+Ex.: `TS_HLA-BASE` (no year in name, it will be a release name)
+
+Java main package name: nato.ivct.etc.[ETC country].tc_[ETC name].
+Ex. : `nato.ivct.etc.fr.tc_cs_verification` or `nato.ivct.etc.fr.tc_hla_declaration_management`
+
+Main class names: TC_[ETC name]_XXXX.java.
+Ex.: `TC_CS_Verification_0001.java` or `TC_HLA_Declaration_Management_0001.java`
+
+Java model and parameters package name: nato.ivct.etc.[ETC country].tc_**lib_**[ETC name].
+Ex. : `nato.ivct.etc.fr.tc_**lib_**cs_verification` or `nato.ivct.etc.fr.tc_**lib_**hla_declaration_management`
+
+ETC model and parameters classes names: TC_[ETC name]_BaseModel.java and TC_[ETC name]_TcParam.java.
+Ex.: TC_CS_Verification_BaseModel.java or TC_CS_Verification_TcParam.jav
+
+**Consequence:** Several countries will contribute to the same GitHub repository, but with different Java packages (one country “owns” one package).
+
+**Warning:** the full name of the class may be very long. Ex. : nato.ivct.etc.fr.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001
+
+## 3rd party libraries
+Because one of the main problem with Java development is the management of dependencies (i.e. librairies), _**all new development (new ETC) must use already existing libraries**_. It will avoid some inconsistency and incompatibility between codes developed by different developers that may use different versions of the same library.
+All 3rd party libraries must be declared in ETC Gradle files, as it is done in HelloWorld example. 
+**Question:** Where do new 3rd party libraries must be dropped off? It seems that Gradle manages some cache.
+**Question:** How to have access to the libraries list that are alredy used by developed ETC? Who is responsible for the management of that list?
+
+# Development best practices
