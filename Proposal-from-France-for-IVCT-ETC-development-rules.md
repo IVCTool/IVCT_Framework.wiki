@@ -22,7 +22,7 @@ Ex.: `TC_CS_Verification_BaseModel.java` or `TC_CS_Verification_TcParam.java`
 
 **Consequence:** Several countries will contribute to the same GitHub repository, but with different Java packages (one country “owns” one package).
 
-**Warning:** The full name of the class may be very long. Ex. : `nato.ivct.etc.fr.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001`
+**Warning:** The full name of a class may be very long. Ex. : `nato.ivct.etc.fr.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001`
 
 ## 3rd party libraries
 Because one of the main problem with Java development is the management of dependencies (i.e. librairies), _**all new development (new ETC) must use already existing libraries**_. It will avoid some inconsistency and incompatibility between codes developed by different developers that may use different versions of the same library.
