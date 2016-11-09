@@ -20,6 +20,6 @@ This will be the place for all framework and test cases developers to get inform
 
 ## Extending the framework
 * [[Test Case Development Guide|TcDevelGuide]]
-* [[ETC development rules|ETC development rules]]
+* [[Executable Test Case Development Rules|Executable Test Case Development Rules]]
 * [[Future enhancements |futureenhancements]]
 * [[Add new test suites]]
