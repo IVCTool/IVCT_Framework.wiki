@@ -52,7 +52,7 @@ It is mandatory to use `./logs/TC_[ETC name].log` as the name of the log file fo
 ## GUI
 No GUI in the ETC, only parameters.
 
-## Resullts
+## Results
 The result of an ETC must be the following:  
 * INCONCLUSIVE: Corresponds to an error during initialisation (preambleAction method) or termination (postambleAction method) of the test. It is equivalent to FAILED  
 * FAILED: An error / a problem occurred during the execution of the ETC that leads to a failure  
