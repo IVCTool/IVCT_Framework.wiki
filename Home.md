@@ -14,7 +14,6 @@ This will be the place for all framework and test cases developers to get inform
 * [[Configuration of the Logging|LogConfiguration]]
 
 ## Running the tools
-* [[Starting the Testcases using the JMSTestRunner|jmstestrunner]]
 * [[Running IVCT using the command line interface|commandlinetool]]
 * [[Reading and understanding Test Case logfiles]]
 
