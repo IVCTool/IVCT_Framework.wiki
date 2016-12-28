@@ -3,7 +3,7 @@
 To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 ## Installation
 1) Checkout IVCT_Framework, TS_HelloWorld and DemoFolders from GitHub. 
-Keep note that TS_HelloWorld's content must be put into the "TS_HelloWorld" subdir of <DemoFolders>/IVCTtestSuites.
+Keep note that TS_HelloWorld's content must be put into the "TS_HelloWorld" subdir of "DemoFolders"/IVCTtestSuites.
 
 2) Use the following sequence of gradlew commands to compile and install the IVCT test system and test suites:
 
