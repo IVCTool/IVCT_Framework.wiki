@@ -11,20 +11,20 @@ GitHub Repository name: TC_[ETC name]
 Ex.: `TC_CS_Verification`
 
 Java main package name: nato.ivct.etc.tc_[ETC name].  
-Ex. : `nato.ivct.etc.tc_cs_verification` or `nato.ivct.etc.fr.tc_hla_declaration_management`
+Ex.: `nato.ivct.etc.tc_cs_verification` or `nato.ivct.etc.fr.tc_hla_declaration_management`
 
 Main class names: TC_XXXX_[meaningful name].java.  
 N.B. : [meaningful name] is meaningful in the context of ETC, and is different of [ETC name] to avoid redundancy.  
 Ex.: For ETC HLA Declaration Management, `TC_0001_Object_Publication.java` or `TC_0002_Interaction_Subscription.java`
 
 Java model and parameters package name: nato.ivct.etc.tc_**lib_**[ETC name].  
-Ex. : `nato.ivct.etc.tc_lib_cs_verification` or `nato.ivct.etc.fr.tc_lib_hla_declaration_management`
+Ex.: `nato.ivct.etc.tc_lib_cs_verification` or `nato.ivct.etc.fr.tc_lib_hla_declaration_management`
 
 ETC model and parameters classes names: TC_[ETC name]__BaseModel.java and TC_[ETC name]_TcParam.java.  
 Ex.: `TC_CS_Verification_BaseModel.java` or `TC_CS_Verification_TcParam.java`
 
 **Warning:** The full name of a class may be very long.  
-Ex. : `nato.ivct.etc.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001`
+Ex.: `nato.ivct.etc.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001`
 
 ## 3rd party libraries
 Because one of the main problem with Java development is the management of dependencies (i.e. librairies), _**all new development (new ETC) must use already existing libraries**_. It will avoid some inconsistency and incompatibility between codes developed by different developers that may use different versions of the same library.
