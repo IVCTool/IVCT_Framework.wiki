@@ -51,10 +51,10 @@ There is 2 appenders: FILE and STDOUT.
 There is currently a technical limitation that does not allow to place the output of a test case into a test case specific file. So, in order to facilitate the reading of the log file :  
 * At the beginning of each text case, the following specific message is logged:  
 `*** Start of tc_[ETC name].TC_XXXX_[meaningful name] ***`  
-Example: `*** Start of tc_hla_declaration_management.TC_0001_Object_Publication ***`
+Ex.: `*** Start of tc_hla_declaration_management.TC_0001_Object_Publication ***`
 * At the beginning of each text case, the following specific message is logged:  
 `*** End of tc_[ETC name].TC_XXXX_[meaningful name] ***`  
-Example: `*** End of tc_hla_declaration_management.TC_0001_Object_Publication ***`
+Ex.: `*** End of tc_hla_declaration_management.TC_0001_Object_Publication ***`
 
 ## GUI
 No GUI in the ETC, only parameters.
