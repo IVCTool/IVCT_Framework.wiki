@@ -13,8 +13,9 @@ Ex.: `TC_CS_Verification`
 Java main package name: nato.ivct.etc.tc_[ETC name].  
 Ex. : `nato.ivct.etc.tc_cs_verification` or `nato.ivct.etc.fr.tc_hla_declaration_management`
 
-Main class names: TC_[ETC name]_XXXX.java.  
-Ex.: `TC_CS_Verification_0001.java` or `TC_HLA_Declaration_Management_0001.java`
+Main class names: TC_XXXX_[meaningful name].java.  
+N.B. : [meaningful name] is meaningful in the context of ETC, and is different of [ETC name] to avoid redundancy.  
+Ex.: For ETC HLA Declaration Management, `TC_0001_Object_Publication.java` or `TC_0002_Interaction_Subscription.java`
 
 Java model and parameters package name: nato.ivct.etc.tc_**lib_**[ETC name].  
 Ex. : `nato.ivct.etc.tc_lib_cs_verification` or `nato.ivct.etc.fr.tc_lib_hla_declaration_management`
@@ -43,11 +44,17 @@ It is mandatory to use JSON file to define parameter values.
 It is mandatory to manage Test Case Variables in the model source code (file `TC_[ETC name]_BaseModel.java`).
 
 ## Logging
+
 It is mandatory to use of the logger implementation (lockback) delivered by the framework.  
 Lockback configuration file: `[ETC name]/src/main/resources/logback.xml`.  
 There is 2 appenders: FILE and STDOUT.  
-It is mandatory to use `./logs/TC_[ETC name].log` as the name of the log file for FILE appender.  
-**Question:** Do we have to precisely define all appender option (pattern, max file size, …).
+There is currently a technical limitation that does not allow to place the output of a test case into a test case specific file. So, in order to facilitate the reading of the log file :  
+* At the beginning of each text case, the following specific message is logged:  
+`*** Start of tc_[ETC name].TC_XXXX_[meaningful name] ***`  
+Example: `*** Start of tc_hla_declaration_management.TC_0001_Object_Publication ***`
+* At the beginning of each text case, the following specific message is logged:  
+`*** End of tc_[ETC name].TC_XXXX_[meaningful name] ***`  
+Example: `*** End of tc_hla_declaration_management.TC_0001_Object_Publication ***`
 
 ## GUI
 No GUI in the ETC, only parameters.
