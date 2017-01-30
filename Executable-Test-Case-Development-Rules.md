@@ -24,7 +24,7 @@ ETC model and parameters classes names: TC_[ETC name]__BaseModel.java and TC_[ET
 Ex.: `TC_CS_Verification_BaseModel.java` or `TC_CS_Verification_TcParam.java`
 
 **Warning:** The full name of a class may be very long.  
-Ex.: `nato.ivct.etc.tc_hla_declaration_management.TC_HLA_Declaration_Management_0001`
+Ex.: `nato.ivct.etc.tc_hla_declaration_management.TC_0001_Object_Publication`
 
 ## 3rd party libraries
 Because one of the main problem with Java development is the management of dependencies (i.e. librairies), _**all new development (new ETC) must use already existing libraries**_. It will avoid some inconsistency and incompatibility between codes developed by different developers that may use different versions of the same library.
