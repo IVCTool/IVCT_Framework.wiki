@@ -13,7 +13,7 @@ The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by t
 
 `sut2\testsuite2\TcParam.json`
 
-In the `sut1` level, a simple version of the report summary files are written. The name of the file is built as follows: Report_yyyy-MM-dd_hh-mm.txt where the time of creation determines the name.
+In the `sut1` level, a simple version of the report summary files is written. The name of the file is built as follows: Report_yyyy-MM-dd_hh-mm.txt where the time of creation determines the name.
 In a further development stage, the log files will also be stored for in the corresponding testsuite folder.
 
 ## Configuration
