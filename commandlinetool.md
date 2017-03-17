@@ -1,31 +1,9 @@
 # Command Line Tool
 ## Purpose
 To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
-## Installation
-1) Checkout IVCT_Framework, TS_HelloWorld and DemoFolders from GitHub. 
-Keep note that TS_HelloWorld's content must be put into the "TS_HelloWorld" subdir of "DemoFolders"/IVCTtestSuites.
 
-2) Use the following sequence of gradlew commands to compile and install the IVCT test system and test suites:
-
-`gradlew clean`
-
-`gradlew cleanEclipse`
-
-`gradlew eclipse`
-
-`gradlew conpileJava`
-
-`gradlew install`
-
-`gradlew installDist`
-
-3) The global variable _IVCT_HOME_ must be set to the path of test tool IVCT_Framework folder (inclusive).
-
-4) The global variable _IVCT_TS_HOME_ must be set to the path where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
-
-5) The global variable _IVCT_CONF_ must be set to the path of the _IVCTconfig.xml_ file. This file contains important values necessary to run the IVCT. The locations of the _sutDir_ and the _testSuites_ folders are specified within this file.
-
-6) The _sutDir_ has the following structure:
+## SUT Folder Structure
+The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by the Command Line Tool and has the following structure: e.g.
 
 `sut1\testsuite1\TcParam.json`
 
@@ -35,45 +13,14 @@ Keep note that TS_HelloWorld's content must be put into the "TS_HelloWorld" subd
 
 `sut2\testsuite2\TcParam.json`
 
+In the `sut1` level, a simple version of the report summary files are written. The name of the file is built as follows: Report_yyyy-MM-dd_hh-mm.txt where the time of creation determines the name.
 In a further development stage, the log files will also be stored for in the corresponding testsuite folder.
 
-7) The testSuites folder has the following structure:
+## Configuration
 
-`IVCTtestsuites.xml`
-
-`TS_HelloWorld`
-
-`TS_NETN_2.0`
-
-`TS_RPR_FOM_2.0`
-
-The _IVCTtestsuites.xml_ file serves as the official list of testsuites and provides the package name for the test cases in the test suite. The test scheduler does not internally know the package names for the test cases, thus this provides the way to provide the information.
-
-In the folders _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are the testsuites which are lists of test cases corresponding to the IVCT Badges. The SUT Conformance Statement will state will Badges are supported and thus have to be run for the compliance test.
-
-## Preparation
-In order to use the IVCT it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.1.0.jar in the classpath to an installed RTI jar in the following files:
-
-%IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin\HelloWorld.bat
-
-%IVCT_HOME%\UI\build\install\UI\bin\UI.bat file
-
-Also add
-
-%IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.0.1.jar
-
-and
-
-%IVCT_HOME%\TC\build\install\TC\lib\TC-0.3.0.jar
-
-to the classpath in the
-
-%IVCT_HOME%\UI\build\install\UI\bin\UI.bat file.
+The _%IVCT_TS_HOME%\IVCTtestsuites.xml_ file serves as the official list of testsuites and provides the package name for the test cases in the test suite. The test scheduler does not internally know the package names for the test cases, thus this provides the way to provide the information.
 
 Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
-
-## Configuration
-The tool reads the global variable _IVCT_TS_HOME_ to locate the checked-out test suite source folders. The tool reads the global variable _IVCT_CONF_ to locate its _IVCTconfig.xml_ configuration file. The tool gets certain parameters (e.g. pathnames) it needs from the _IVCTconfig.xml_ configuration file. The _IVCTconfig.xml_ configuration file must be edited to reflect the location of the folders installed: 1) the _sutDir_ is where the SUT specific files are located 2) the _testSuites_ path_ is the location where the test suite data folders are located and where the _IVCTtestsuites.xml_ file is found.
 
 A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites with the new test suite. Then adding the relevant data files for the new test suite which the IVCT tool reads to present to the user.
 
@@ -87,15 +34,11 @@ A new test suite should not mean any code changes to this tool: a new test suite
 
   `<sutDir>C:\IVCT\SutFolder</sutDir>`
 
-  `<testSuites>C:\IVCT\TestSuitesFolder</testSuites>`
-
   `</pathNames>`
 
 `</ivctConfig>`
 
 The _sutDir_ will be used to store the SUT specific information used during the test. The name of the SUT will be that of the name of SUT folder within the _sutDir_.
-
-The _testSuites_ contains the various test suites available. There is a configuration file within this folder to specify which test suites are eligible for use by the test system (see the _IVCTtestsuites.xml_ example below).
 
 ### Example: IVCTtestsuites.xml
 
@@ -203,7 +146,7 @@ List the verdicts of the current session. A chronologically ordered list of test
 ### Status
 Displays currently available information about the test session e.g. SUT name, test suite name, test schedule / case name.
 ### Quit
-End the command line program.
+End the command line program. A force quit dialogue has been implemented to allow the UI to be exited when a test case crashes.
 ### Help
 A list of available commands and parameters will be shown.
 
@@ -259,7 +202,7 @@ An extract of an actual Test Session is shown below:
 
 `listVerdicts (lv) - list the verdicts of the current session`
 
-`quit (q) - quit the program`
+`quit (q) - quit the program.`
 
 `help (h) - display the help information`
 
