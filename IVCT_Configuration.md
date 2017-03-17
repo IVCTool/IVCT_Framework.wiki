@@ -26,7 +26,7 @@ After running the Gradle commands, it is necessary to change the %APP_HOME%\lib\
 
 Also add
 
-%IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.0.1.jar
+%IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.3.0.jar
 
 and
 
