@@ -12,6 +12,7 @@ This will be the place for all framework and test cases developers to get inform
 * [[Setup the JMS broker]]
 * [[Test case logging|TClogging]]
 * [[Configuration of the Logging|LogConfiguration]]
+* [[Configuration of the IVCT|IVCT_Configuration]]
 
 ## Running the tools
 * [[Running IVCT using the command line interface|commandlinetool]]
