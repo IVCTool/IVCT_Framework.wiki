@@ -10,7 +10,6 @@ This will be the place for all framework and test cases developers to get inform
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
 * [[Using the framework with a 3rd-party RTI Implementation|3rdpartyRti]]
 * [[Test case logging|TClogging]]
-* [[Configuration of the Logging|LogConfiguration]]
 * [[Configuration of the IVCT|IVCT_Configuration]]
 
 ## Running the tools
