@@ -9,12 +9,12 @@ This will be the place for all framework and test cases developers to get inform
 ## Building the software
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
 * [[Using the framework with a 3rd-party RTI Implementation|3rdpartyRti]]
-* [[Setup the JMS broker]]
 * [[Test case logging|TClogging]]
 * [[Configuration of the Logging|LogConfiguration]]
 * [[Configuration of the IVCT|IVCT_Configuration]]
 
 ## Running the tools
+* [[Setup the JMS broker]]
 * [[Running IVCT using the command line interface|commandlinetool]]
 * [[Reading and understanding Test Case logfiles]]
 
