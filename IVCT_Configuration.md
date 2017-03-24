@@ -1,8 +1,8 @@
-**Introduction**
+# Introduction
 
 Checkout IVCT_Framework, TS_HelloWorld (and other test suites) and DemoFolders from GitHub. After checking out the IVCT and test suites out from GitHub, the IVCT needs some information to adapt to the local environment. This necessary to be able to locate all components required.
 
-**Preparation**
+## Preparation
 
 Use the following sequence of gradlew commands to compile and install the IVCT test system and test suites:
 
