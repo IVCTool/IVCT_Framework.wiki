@@ -20,9 +20,8 @@ gradlew installDist
 
 After running the Gradle commands, it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.1.0.jar in the classpath to an installed RTI jar in the following files:
 
-%IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin\HelloWorld.bat
-
-%IVCT_HOME%\UI\build\install\UI\bin\UI.bat file
+    %IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin\HelloWorld.bat
+    %IVCT_HOME%\UI\build\install\UI\bin\UI.bat file
 
 Also add
 
