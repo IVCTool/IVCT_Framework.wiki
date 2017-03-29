@@ -5,6 +5,10 @@ The decision to use gradle is described in more detail in [["The decision to cho
 ## Using Gradle Wrapper
 By using the gradle Wrapper for the IVCT_Framework there is no need to install gradle on your own since the wrapper will automatically download and setup the required version of gradle for building the framework. To be able to do this, the wrapper has to access the internet. If there are any proxies, be sure to adjust the proxy configuration.
 
+## Required Tools
+
+The following describes using gradle with Java and Eclipse. The minimum versions required are Java 8 and Eclipse Mars. These tools should be installed before continuing with the gradlew commands.
+
 ## Used gradle tasks for IVCT_Framework
 All of the following tasks should be executed in a commandline window opened in the root folder of the repository.
 
