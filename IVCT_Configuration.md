@@ -11,18 +11,18 @@ The global variable IVCT_TS_HOME must be set to the path where the test suite so
 The global variable IVCT_CONF must be set to the path of the IVCTconfig.xml file. The location of the sutDir is specified within this file.
 ## Configuration
 
-After running the Gradle commands described in _Building the IVCT_Framework with Gradle_, it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.3.0.jar in the classpath to an installed RTI jar in the following files:
+After running the Gradle commands described in _Building the IVCT_Framework with Gradle_, it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.3.1.jar in the classpath to an installed RTI jar in the following files:
 
     %IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin\HelloWorld.bat
     %IVCT_HOME%\UI\build\install\UI\bin\UI.bat file
 
 Also add
 
-    %IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.3.0.jar
+    %IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.3.1.jar
 
 and
 
-    %IVCT_HOME%\TC\build\install\TC\lib\TC-0.3.0.jar
+    %IVCT_HOME%\TC\build\install\TC\lib\TC-0.3.1.jar
 
 to the classpath in the
 
