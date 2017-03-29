@@ -2,13 +2,13 @@
 
 After checking out the IVCT and test suites out from GitHub, the IVCT needs some information to adapt to the local environment. This necessary to be able to locate all components required.
 
-## Global Variables
+## Environment Variables
 
-The global variable IVCT_HOME must be set to the path of test tool IVCT_Framework folder (inclusive).
+The environment variable IVCT_HOME must be set to the path of test tool IVCT_Framework folder (inclusive).
 
-The global variable IVCT_TS_HOME must be set to the path where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
+The environment variable IVCT_TS_HOME must be set to the path where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
 
-The global variable IVCT_CONF must be set to the path of the IVCTconfig.xml file. The location of the sutDir is specified within this file.
+The environment variable IVCT_CONF must be set to the path of the IVCTconfig.xml file. The location of the sutDir is specified within this file.
 ## Configuration
 
 After running the Gradle commands described in _Building the IVCT_Framework with Gradle_, it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.3.1.jar in the classpath to an installed RTI jar in the following files:
