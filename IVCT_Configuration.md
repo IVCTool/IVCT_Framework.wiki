@@ -30,6 +30,52 @@ to the classpath in the
 
 Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: lsut (listSUT) to display the SUTs, load one of the SUTs with ssut (setSUT) and then lt (listTestSuites). Both list commands should give a list of one or more items.
 
+## Files Required
+
+In the folder %IVCT_TS_HOME% there needs to be a file with the name IVCTtestsuites.xml with user selected test suites in the form:
+
+`<?xml version="1.0" encoding="UTF-8"?>`
+
+`<ivctConfig>`
+
+  `<testSuites>`
+
+    `<testSuite>`
+
+      `<name>TS_HelloWorld</name>`
+
+      `<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
+
+      `<tsRunFolder>TS_HelloWorld\TS_HelloWorld\bin</tsRunFolder>`
+
+    `</testSuite>`
+
+    `<testSuite>`
+
+      `<name>TS_NETN_2.0</name>`
+
+      `<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
+
+      `<tsRunFolder>TS_NETN_2.0\TS_NETN_2.0\bin</tsRunFolder>`
+
+    `</testSuite>`
+
+    `<testSuite>`
+
+      `<name>TS_RPR_FOM_2.0</name>`
+
+      `<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
+
+      `<tsRunFolder>TS_RPR_FOM_2.0\TS_RPR_FOM_2.0\bin</tsRunFolder>`
+
+    `</testSuite>`
+
+  `</testSuites>`
+
+`</ivctConfig>`
+
+Where the tsRunFolder is the location the the bin folder created by Eclipse and the packageName is the java package name relative to the bin folder.
+
 ## Folders Required
 
 In the folder %IVCT_TS_HOME%\<test suite name> there must be a directory with the name _TestSchedules_ containing the test schedule files (formerly located in DemoFolders\IVCTtestSuites\TS_HelloWorld\<test suite name>). This folder will be read by the UI to list the test schedules.
