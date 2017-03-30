@@ -21,5 +21,6 @@ All of the following tasks should be executed in a commandline window opened in 
 * `gradlew run`   : run the main class of each project defined in the project's gradle configuration. Since all those classes share the same commandline window for logging, this is probably not the best idea.
 
 ## Necessary tasks
-If you want to use eclipse for working with the projects, then you should use `gradlew eclipse` to let gradle create the eclipse projects and afterwards import them into eclipse.
+If you want to use eclipse for working with the projects, then you should use `gradlew eclipse` to let gradle create the eclipse projects and afterwards import them into eclipse. This is done by using  `import / General / Existing Projects into Workspace`  for the IVCT_Frameframe and e.g. TS_HelloWorld folders where these have been checked out.
+
 If you want to compile the example testsuites, then you have to use `gradlew install` because the projects from the other repositories will search for the IVCT_framework artifacts inside the local maven repository on your computer.
