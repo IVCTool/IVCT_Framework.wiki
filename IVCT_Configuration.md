@@ -78,5 +78,5 @@ Where the tsRunFolder is the location the the bin folder created by Eclipse and 
 
 ## Folders Required
 
-In the folder %IVCT_TS_HOME%\<test suite name> there must be a directory with the name _TestSchedules_ containing the test schedule files (formerly located in DemoFolders\IVCTtestSuites\TS_HelloWorld\<test suite name>). This folder will be read by the UI to list the test schedules.
+In the folder %IVCT_TS_HOME%\ \<test suite name> there must be a folder with the name _TestSchedules_ containing the test schedule files (formerly located in DemoFolders\IVCTtestSuites\TS_HelloWorld\ \<test suite name>). This folder will be read by the UI to list the test schedules.
 
