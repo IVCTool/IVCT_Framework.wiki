@@ -1,4 +1,4 @@
-#Prerequisites for participating in the IVCT_Framework development or Testsuite development
+# Prerequisites for participating in the IVCT_Framework development or Testsuite development
 
 To participate in the development you need:
 
