@@ -131,7 +131,7 @@ Provides a list of test schedules which the IVCT operator can start. This list i
 ### Start Test Schedule
 Accept a test schedule name from user and start specific test cases for a specific SUT. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
 ### Abort Test Schedule
-Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule. **Not implemented yet.**
+Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule.
 ### List Test Cases
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Case
@@ -140,7 +140,7 @@ At the end of the test case the verdict should be displayed.
 ### Abort Test Case
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed. **Not implemented yet.**
 ### Set Log Level
-Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed. **Not implemented yet.**
+Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed.
 ### List Verdicts
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### Status
