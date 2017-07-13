@@ -84,13 +84,13 @@ To help organize and select TCs, it is very useful to have a naming scheme for T
 
 `||||||`
 
-`||||----> running number  (2 digits)`
+`|-------> T for test case (1 digit)`
 
-`||------> service group   (2 digits)`
+`-|------> test type       (1 digit)`
 
-`|-------> test type       (1 digit)`
+`--||----> service group   (2 digits)`
 
-`--------> T for test case (1 digit)`
+`----||--> running number  (2 digits)`
 
 A good nomenclature helps identify TCs and automatically select TCs, thus it should be considered before writing any TCs. Different test suites can have widely differing naming schemes depending on the nature of the service protocol. The naming scheme is an essential part of the documentation of the test suite.
 
