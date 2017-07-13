@@ -2,6 +2,64 @@
 ## Purpose
 To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
 
+## Configuration
+
+The UI requires a IVCT.properties file, a set of Badge descriptions and a set of SUT folders containing SUT specific information.
+
+A new test suite should not mean any code changes to this tool: a new test suite is added by adding the Badge descriptions for the new test suite. The IVCT tool reads this information to present it to the user.
+
+### Example: IVCT.properties
+
+The IVCT user interfaces (UI and GUI) are using a property file called IVCT.properties to configure the location of the definition files. An example of this file looks like:
+
+
+    #IVCT Properties File
+    #Mon May 08 14:06:01 CEST 2017
+    RTI_ID=pRTI
+    IVCT_SUT_HOME_ID=C:/IVCT_Runtime/IVCTsut
+    IVCT_TS_HOME_ID=C:/IVCT_Runtime/TS_HOME
+    IVCT_BADGE_HOME_ID=C:/IVCT_Runtime/Badges
+
+    ivctcommander.queue=commands
+    messaging.user=admin
+    messaging.password=password
+    messaging.host=localhost
+    messaging.port=61616
+    jmstestrunner.queue=commands
+
+Please note, if you want to use the Windows style file separator '\\', you need to use the escape char (e.g. C:\\\\IVCT_Runtime\\\\Badges).
+
+### Example: HelloWorld.json Badge
+
+The HelloWorld.json file provides the runtime folder, dependent Badges and fully qualified test case names in the test suite. The test scheduler does not internally know the package names for the test cases, it dynamically obtains this information through the Badges.
+
+    {
+        "id"              : "HelloWorld",
+        "name"            : "HelloWorld Tutorial Badge",
+        "description"     : "This is a simple example for capability badge to thest the compliance of an federate to the hello world federation.",
+        "graphics"        : "some/icon.png",
+        "tsRunTimeFolder" : "TS_HelloWorld/TS_HelloWorld/bin",
+        "dependency"      : ["HLA-BASE-2016"],
+        "requirements"    : [
+            {
+                "id"            : "IR-HW-0001",
+                "description"   : "Test population growing rate",
+                "TC"            : "de.fraunhofer.iosb.tc_helloworld.TC0001"
+            },
+            {
+                "id"            : "IP-HW-0002",
+                "description"   : "Test inter-country communication",
+                "TC"            : "de.fraunhofer.iosb.tc_helloworld.TC0002"
+            }
+        ]
+    }
+
+This badge has 2 explicitly defined interoperability requirements ("IR-HW-0001" and "IR-HW-0002") and the implicitly defined requirements from the dependend badge ("HLA-BASE-2016).
+
+Please note that this is a serialized JSON representation. That means that escape characters need to be quoted. Each interoperability requirement is defined by a unique identification ("id"), a description of the requirement ("description") and the fully qualified name of the executable test case class to test the requirement ("TC"). 
+
+It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
+
 ## SUT Folder Structure
 The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by the Command Line Tool and has the following structure: e.g.
 
@@ -16,75 +74,7 @@ The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by t
 In the `sut1` level, a simple version of the report summary files is written. The name of the file is built as follows: Report_yyyy-MM-dd_hh-mm.txt where the time of creation determines the name.
 In a further development stage, the log files will also be stored for in the corresponding testsuite folder.
 
-## Configuration
-
-The _%IVCT_TS_HOME%\IVCTtestsuites.xml_ file serves as the official list of testsuites and provides the package name for the test cases in the test suite. The test scheduler does not internally know the package names for the test cases, thus this provides the way to provide the information.
-
 Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
-
-A new test suite should not mean any code changes to this tool: a new test suite is added by editing the IVCTtestsuites.xml which specifies the currently valid test suites with the new test suite. Then adding the relevant data files for the new test suite which the IVCT tool reads to present to the user.
-
-### Example: IVCTconfig.xml
-
-`<?xml version="1.0" encoding="UTF-8"?>`
-
-`<ivctConfig>`
-
-  `<pathNames>`
-
-  `<sutDir>C:\IVCT\SutFolder</sutDir>`
-
-  `</pathNames>`
-
-`</ivctConfig>`
-
-The _sutDir_ will be used to store the SUT specific information used during the test. The name of the SUT will be that of the name of SUT folder within the _sutDir_.
-
-### Example: IVCTtestsuites.xml
-
-`<?xml version="1.0" encoding="UTF-8"?>`
-
-`<ivctConfig>`
-
-  `<testSuites>`
-
-    `<testSuite>`
-
-      `<name>TS_HelloWorld</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
-
-      `<tsRunFolder>TS_HelloWorld\TS_HelloWorld\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-    `<testSuite>`
-
-      `<name>TS_NETN_2.0</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
-
-      `<tsRunFolder>TS_NETN_2.0\TS_NETN_2.0\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-    `<testSuite>`
-
-      `<name>TS_RPR_FOM_2.0</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
-
-      `<tsRunFolder>TS_RPR_FOM_2.0\TS_RPR_FOM_2.0\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-  `</testSuites>`
-
-`</ivctConfig>`
-
-This file specifies that the three test suites: _TS_HelloWorld_, _TS_NETN_2.0_ and _TS_RPR_FOM_2.0_ are currently available for use by the test system. For each test suite, the corresponding java package name is entered. The package name together with the test case name make up the fully qualified name to start a test case. The _IVCT_TS_HOME_ + tsRunFolder describes the folder where the HLA federation XML files are located for the use by the test cases. This is used as the working folder of the test case. Normally this file will only need to be changed when a new test suite is added to the system.
-
-It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
 
 ## Run Environment for the TS_HelloWorld Demo Testsuite
 
@@ -118,10 +108,6 @@ to start the program. Continue by using the commands explained below.
 Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _sutDir_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### Set SUT
 Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before running any tests.
-### List Test Suites
-Provides a list of test suites which the IVCT operator can choose. The list of test suites available is dependent on the Conformance Statement of the SUT.
-### Set Test Suite
-Set the name of the test suite (e.g. _TS_HelloWorld_) internally. The commands involving test cases and test schedules will use the name of the test suite to locate the corresponding files.
 ### Start Conformance Test
 Starts the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The summary log files will state that a conformance test was performed. Once the conformance test has been run the ICVT automatically returns to the non-conformance mode. **Not implemented yet.**
 ### Abort Conformance Test
@@ -135,7 +121,7 @@ Will abort the currently running test case (the verdict for the test case should
 ### List Test Cases
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Case
-Accept test case name from user and send it to the JMS bus via the IVCT Commander in order to start a specific test case for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
+Accept **test schedule name** and a **test case name** from user and send them to the JMS bus via the IVCT Commander in order to start a specific test case in a specific test schedule for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
 At the end of the test case the verdict should be displayed.
 ### Abort Test Case
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed. **Not implemented yet.**
@@ -145,6 +131,10 @@ Sets the log level for filtering log messages created by the test case. In case 
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### Status
 Displays currently available information about the test session e.g. SUT name, test suite name, test schedule / case name.
+### Terse
+Display only important session information of command execution
+### Verbose
+Display detailed session information of command execution
 ### Quit
 End the command line program. A force quit dialogue has been implemented to allow the UI to be exited when a test case crashes.
 ### Help
