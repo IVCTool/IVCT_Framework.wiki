@@ -63,18 +63,20 @@ It is necessary to set the name of a SUT and a test suite to be able to run any 
 ## SUT Folder Structure
 The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by the Command Line Tool and has the following structure: e.g.
 
-`sut1\testsuite1\TcParam.json`
+`sut1\badge1\TcParam.json`
 
-`sut1\testsuite2\TcParam.json`
+`sut1\badge2\TcParam.json`
 
-`sut2\testsuite1\TcParam.json`
+`sut2\badge1\TcParam.json`
 
-`sut2\testsuite2\TcParam.json`
+`sut2\badge2\TcParam.json`
+
+`sut2\badge3\TcParam.json`
 
 In the `sut1` level, a simple version of the report summary files is written. The name of the file is built as follows: Report_yyyy-MM-dd_hh-mm.txt where the time of creation determines the name.
 In a further development stage, the log files will also be stored for in the corresponding testsuite folder.
 
-Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
+To test the IVCT: have at least one SUT in the sut folder. After starting the UI, the installation can be checked by executing the following two commands: _listSUT_ to display the SUTs, load one of the SUTs with _setSUT_ and then _listTestSuites_. Both list commands should give a list of one or more items.
 
 ## Run Environment for the TS_HelloWorld Demo Testsuite
 
