@@ -1,6 +1,6 @@
 # Command Line Tool
 ## Purpose
-To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither are part of the IVCT project).
+To accept requests from the IVCT operator, send them to JMS bus via the IVCT Commander and to display data returned from the IVCT Commander based on a IVCT operator request or a IVCT generated status information. This interface is intended to be simple and provides a basic means to operate the IVCT. The IVCT Commander interface is meant to be open for other user tools and allows for either a sophisticated Graphical User Interface or a Web Interface as an extension in the future (neither were part of the early IVCT project).
 
 ## Configuration
 
@@ -58,7 +58,7 @@ This badge has 2 explicitly defined interoperability requirements ("IR-HW-0001" 
 
 Please note that this is a serialized JSON representation. That means that escape characters need to be quoted. Each interoperability requirement is defined by a unique identification ("id"), a description of the requirement ("description") and the fully qualified name of the executable test case class to test the requirement ("TC"). 
 
-It is necessary to set the name of a SUT and a test suite to be able to run any test cases or test schedules.
+It is necessary to set the name of a SUT to be able to run any test cases or test schedules.
 
 ## SUT Folder Structure
 The _IVCTsut_ folder (found via the %IVCT_CONF\IVCTconfig.xml file) is read by the Command Line Tool and has the following structure: e.g.
@@ -86,24 +86,31 @@ These commands lead to a folder structure that is described below. If a user wis
 
 2) Require an _Activemq_ Process to support the JMS communication. In the _apache-activemq_ root folder, use the _bin\activemq start_ command.
 
-3) Require an SUT, use the _HelloWorld_ demo. In the folder _%IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin_, use the command:
+3) Require the LogSink module: go to the folder _LogSink\build\install\LogSink\bin_, use the command:
+
+LogSink.bat
+
+to start the program.
+
+4) Require the TC module: go to the folder _TC\build\install\TC\bin_, use the command:
+
+TC.bat
+
+to start the program.
+
+5) Require an SUT Federate, use the _HelloWorld_ demo. In the folder _TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin_, use the command:
 
 HelloWorld.bat
 
 to start the program. A dialogue will then ask for host (RETURN means localhost), country name (enter A),
 initial population (RETURN means 100) and number of cycles (RETURN means 1000).
 
-4) Require the LogSink module: go to the folder _%IVCT_HOME%\LogSink\build\install\LogSink\bin_, use the command:
-
-LogSink.bat
-
-to start the program.
-
-5) Require the CmdLineTool: go to the folder _%IVCT_HOME%\UI\build\install\UI\bin_, use the command:
+6) Require the CmdLineTool: go to the folder _UI\build\install\UI\bin_, use the command:
 
 UI.bat file
 
 to start the program. Continue by using the commands explained below.
+
 
 ## Commands
 ### List SUT
@@ -170,10 +177,6 @@ An extract of an actual Test Session is shown below:
 
 `setSUT (ssut) - set active SUT`
 
-`listTestSuites (lt) - list the available test suites`
-
-`setTestSuite (st) - set the name of the test suite to be used`
-
 `startConformanceTest (sct) - start conformance test`
 
 `abortConformanceTest (act) - abort conformance test`
@@ -194,7 +197,11 @@ An extract of an actual Test Session is shown below:
 
 `listVerdicts (lv) - list the verdicts of the current session`
 
-`quit (q) - quit the program.`
+`status (s) - display status information`
+
+`terse (t) - display only important session information`
+
+`verbose (v) - display detailed session information`quit (q) - quit the program.``
 
 `help (h) - display the help information`
 
@@ -207,36 +214,6 @@ An extract of an actual Test Session is shown below:
 `fed1`
 
 **ssut fed2**
-
-`-->	{`
-
-`"commandType" : "setSUT",`
-
-`"sequence" : "4",`
-
-`"sut" : "fed2"`
-
-`}`
-
-**lt**
-
-`-->	TS_NETN_2.0`
-
-`TS_HelloWorld`
-
-`TS_RPR_FOM_2.0`
-
-**st TS_HelloWorld**
-
-`-->	{`
-
-`"commandType" : "setTestSuite",`
-
-`"sequence" : "5",`
-
-`"testSuiteName" : "TS_HelloWorld"`
-
-`}`
 
 **lts**
 
@@ -316,4 +293,4 @@ An extract of an actual Test Session is shown below:
 
 `Test schedule finished: Badge1`
 
-The above expands the help command, lists the SUTs, sets the SUT fed2, lists the test suites, sets the test suite as TS_HelloWorld and starts the test schedule Badge1.
+The above expands the help command, lists the SUTs, sets the SUT fed2, and starts the test schedule Badge1.
