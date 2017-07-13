@@ -1,82 +1,48 @@
 # Introduction
 
-After checking out the IVCT and test suites out from GitHub, the IVCT needs some information to adapt to the local environment. This necessary to be able to locate all components required.
+After checking out the IVCT and test suites out from GitHub, and using gradle build, the IVCT needs some information to adapt to the local environment. This necessary to be able to locate all components required.
 
-## Environment Variables
+## Properties file
 
-The environment variable IVCT_HOME must be set to the path of test tool IVCT_Framework folder (inclusive).
+The IVCT user interfaces (UI and GUI) are using a property file called IVCT.properties to configure the location of the definition files. An example of this file looks like:
 
-The environment variable IVCT_TS_HOME must be set to the path where the test suite sources are located (parent folder of TS_HelloWorld, TS_NETN_2.0, TS_RPR_FOM_2.0, etc.).
 
-The environment variable IVCT_CONF must be set to the path of the IVCTconfig.xml file. The location of the sutDir is specified within this file.
+    #IVCT Properties File
+    #Mon May 08 14:06:01 CEST 2017
+    RTI_ID=pRTI
+    IVCT_SUT_HOME_ID=C:/IVCT_Runtime/IVCTsut
+    IVCT_TS_HOME_ID=C:/IVCT_Runtime/TS_HOME
+    IVCT_BADGE_HOME_ID=C:/IVCT_Runtime/Badges
+
+    ivctcommander.queue=commands
+    messaging.user=admin
+    messaging.pahttps://github.com/marketplacessword=password
+    messaging.host=localhost
+    messaging.port=61616
+    jmstestrunner.queue=commands
+
+Please note, if you want to use the Windows style file separator '\\', you need to use the escape char (e.g. C:\\\\IVCT_Runtime\\\\Badges).
+
+See [IVCT_Runtime](https://github.com/MSG134/IVCT_Runtime) for more information on the following
+
+RTI_ID is a nickname for the RTI being used
+
+The IVCT_SUT_HOME_ID is the folder where the SUT descriptions are located.
+
+The IVCT_TS_HOME_ID is the folder where the IVCT test suites are installed.
+
+The IVCT_BADGE_HOME_ID is the folder where the badges are located.
+
 ## Configuration
 
-After running the Gradle commands described in _Building the IVCT_Framework with Gradle_, it is necessary to change the %APP_HOME%\lib\IEEE1516e-0.3.1.jar in the classpath to an installed RTI jar in the following files:
+The bat files for the test case engine (e.g. TC-0-3.1) need to be extended by the test suite and the RTI libraries. In a given example configuration this would look like:
 
-    %IVCT_TS_HOME%\TS_HelloWorld\HelloWorld\build\install\HelloWorld\bin\HelloWorld.bat
-    %IVCT_HOME%\UI\build\install\UI\bin\UI.bat file
+    set RTI=C:\Program Files\prti1516e\lib\prti1516e.jar
+    set IVCT_TS_HOME=c:\IVCT_Runtime\TS_HOME
+    set ETC_FRA_Common=%IVCT_TS_HOME%\ETC-Common\ETC_FRA_Common\ETC_FRA_Common\build\libs\ETC_FRA_Common-0.0.1.jar;%IVCT_TS_HOME%\ETC-Common\ETC_FRA_Common\ETC_FRA_Common\libs\*
+    set TS_CS_Verification=%IVCT_TS_HOME%\TS_CS_Verification\TS_CS_Verification\build\libs\TS_CS_Verification-0.0.1.jar
+    set TS_HLA_Declaration=%IVCT_TS_HOME%\TS_HLA_Declaration\TS_HLA_Declaration\build\libs\TS_HLA_Declaration-0.0.1.jar
+    set TS_HLA_Object=%IVCT_TS_HOME%\TS_HLA_Object\TS_HLA_Object\build\libs\TS_HLA_Object-0.0.1.jar
+    set TS_HLA_Services=%IVCT_TS_HOME%\TS_HLA_Services\TS_HLA_Services\build\libs\TS_HLA_Services-0.0.1.jar
 
-Also add
-
-    %IVCT_TS_HOME%\TS_HelloWorld\TS_HelloWorld\build\libs\TS_HelloWorld-0.3.1.jar
-
-and
-
-    %IVCT_HOME%\TC\build\install\TC\lib\TC-0.3.1.jar
-
-to the classpath in the
-
-    %IVCT_HOME%\UI\build\install\UI\bin\UI.bat file.
-
-Have at least one SUT in the sut folder. After starting the IVCT, the installation can be checked by executing the following two commands: lsut (listSUT) to display the SUTs, load one of the SUTs with ssut (setSUT) and then lt (listTestSuites). Both list commands should give a list of one or more items.
-
-## Files Required
-
-In the folder %IVCT_TS_HOME% there needs to be a file with the name IVCTtestsuites.xml with user selected test suites in the form:
-
-`<?xml version="1.0" encoding="UTF-8"?>`
-
-`<ivctConfig>`
-
-  `<testSuites>`
-
-    `<testSuite>`
-
-      `<name>TS_HelloWorld</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_helloworld</packageName>`
-
-      `<tsRunFolder>TS_HelloWorld\TS_HelloWorld\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-    `<testSuite>`
-
-      `<name>TS_NETN_2.0</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_netn_2.0</packageName>`
-
-      `<tsRunFolder>TS_NETN_2.0\TS_NETN_2.0\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-    `<testSuite>`
-
-      `<name>TS_RPR_FOM_2.0</name>`
-
-      `<packageName>de.fraunhofer.iosb.tc_rpr_fom_2.0</packageName>`
-
-      `<tsRunFolder>TS_RPR_FOM_2.0\TS_RPR_FOM_2.0\bin</tsRunFolder>`
-
-    `</testSuite>`
-
-  `</testSuites>`
-
-`</ivctConfig>`
-
-Where the tsRunFolder is the location the the bin folder created by Eclipse and the packageName is the java package name relative to the bin folder.
-
-## Folders Required
-
-In the folder %IVCT_TS_HOME%\ \<test suite name> there must be a folder with the name _TestSchedules_ containing the test schedule files (formerly located in DemoFolders\IVCTtestSuites\TS_HelloWorld\ \<test suite name>). This folder will be read by the UI to list the test schedules.
-
+    set CLASSPATH=%APP_HOME%\lib\TC-0.3.1.jar;%RTI%;%APP_HOME%\lib\MessagingHelpers-0.3.1.jar;%APP_HOME%\lib\slf4j-api-1.7.10.jar;%APP_HOME%\lib\json-simple-1.1.1.jar;%APP_HOME%\lib\activemq-client-5.12.0.jar;%APP_HOME%\lib\logback-classic-1.1.3.jar;%APP_HOME%\lib\logback-core-1.1.3.jar;%APP_HOME%\lib\jcl-over-slf4j-1.7.10.jar;%APP_HOME%\lib\jul-to-slf4j-1.7.10.jar;%APP_HOME%\lib\log4j-over-slf4j-1.7.10.jar;%APP_HOME%\lib\junit-4.10.jar;%APP_HOME%\lib\geronimo-jms_1.1_spec-1.1.1.jar;%APP_HOME%\lib\hawtbuf-1.11.jar;%APP_HOME%\lib\geronimo-j2ee-management_1.1_spec-1.0.1.jar;%APP_HOME%\lib\hamcrest-core-1.1.jar;%ETC_FRA_Common%;%TS_CS_Verification%;%TS_HLA_Declaration%;%TS_HLA_Object%;%TS_HLA_Services%
