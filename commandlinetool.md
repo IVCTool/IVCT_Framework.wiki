@@ -96,10 +96,6 @@ to start the program. Continue by using the commands explained below.
 Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _sutDir_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### Set SUT
 Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before running any tests.
-### Start Conformance Test
-Starts the conformance test using a pre-defined running order of the test suites. Set system into a restricted mode to reduce the IVCT operator’s control of the system. The summary log files will state that a conformance test was performed. Once the conformance test has been run the ICVT automatically returns to the non-conformance mode. **Not implemented yet.**
-### Abort Conformance Test
-Aborts the conformance test. Any summary log files generated will state that the tests do not meet the conformance test standard. Sets the system back into a non-conformance mode to allow the IVCT operator to run test schedules and test cases in any order as needed. **Not implemented yet.**
 ### List Test Schedules
 Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
 ### Start Test Schedule
@@ -114,7 +110,7 @@ At the end of the test case the verdict should be displayed.
 ### Abort Test Case
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed. **Not implemented yet.**
 ### Set Log Level
-Sets the log level for filtering log messages created by the test case. In case of a conformance test, the level should be fixed.
+Sets the log level for filtering log messages created by the test case.
 ### List Verdicts
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### Status
@@ -155,10 +151,6 @@ An extract of an actual Test Session is shown below:
 `-->	listSUT (lsut) - list SUT folders`
 
 `setSUT (ssut) - set active SUT`
-
-`startConformanceTest (sct) - start conformance test`
-
-`abortConformanceTest (act) - abort conformance test`
 
 `listTestSchedules (lts) - list the available test schedules for the test suite`
 
