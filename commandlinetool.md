@@ -92,36 +92,36 @@ to start the program. Continue by using the commands explained below.
 
 
 ## Commands
-### List SUT
+### listSUT (lsut)
 Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _sutDir_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
-### Set SUT
+### setSUT (ssut)
 Sets the name of the SUT within the IVCT in order to get the corresponding parameter files and provide a name for the location for writing the log files. It is necessary to set the SUT before running any tests.
-### List Test Schedules
+### listTestSchedules (lts)
 Provides a list of test schedules which the IVCT operator can start. This list is specific to the currently active test suite.
-### Start Test Schedule
+### startTestSchedule (sts)
 Accept a test schedule name from user and start specific test cases for a specific SUT. Each test case name should be displayed when started. At the end of each test case the verdict should be displayed. At the end of the test schedule, the message that the test schedule is completed should be displayed.
-### Abort Test Schedule
+### abortTestSchedule (ats)
 Will abort the currently running test case (the verdict for the test case should be inconclusive with the message “user aborted”) and end the test schedule by not executing any further test cases of the test schedule.
-### List Test Cases
+### listTestCases (ltc)
 Provides a list of test cases which the IVCT operator can start. This list is specific to the currently active test suite.
-### Start Test Case
+### startTestCase (stc)
 Accept **test schedule name** and a **test case name** from user and send them to the JMS bus via the IVCT Commander in order to start a specific test case in a specific test schedule for a specific SUT. A Json message with the specified parameters will be sent to the receiving module. In this case the receiving module must be able to interpret the Json message and start the test case with parameters to locate the SUT specific files.
 At the end of the test case the verdict should be displayed.
-### Abort Test Case
+### abortTestCase (atc)
 Will abort the currently running test case. The verdict for the test case should be inconclusive with the message “user aborted”. If a test schedule is running, the next test case will be executed. **Not implemented yet.**
-### Set Log Level
+### setLogLevel (sll)
 Sets the log level for filtering log messages created by the test case.
-### List Verdicts
+### listVerdicts (lv)
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
-### Status
+### status (s)
 Displays currently available information about the test session e.g. SUT name, test suite name, test schedule / case name.
-### Terse
+### terse (t)
 Display only important session information of command execution
-### Verbose
+### verbose (v)
 Display detailed session information of command execution
-### Quit
+### quit (q)
 End the command line program. A force quit dialogue has been implemented to allow the UI to be exited when a test case crashes.
-### Help
+### help (h)
 A list of available commands and parameters will be shown.
 
 # Internal Structure
