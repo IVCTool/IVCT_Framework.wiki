@@ -20,3 +20,6 @@ After the code has finally matured inside the "development" branch it can be mer
 
 ## Who should approve pull-requests to the "development" branch?
 Since merging is the critical part of collaboration where things can get broken, it is wise to have those people at hand knowing the code the best. So it is naturally that the developer who produced the code should also do the merge.
+
+## Release Tags
+A stable release in the master branch will always have a named tag, like "v0.4.0". That makes it easier to refer to a certain release. It is strongly recommended that the git tag is also used for the software version name. This is being assigned within the gradle build scripts (.shared/libraries.gradle).
