@@ -1,6 +1,6 @@
 # IVCT Container images
 
-The IVCT version 2.0 is containerized. The IVCT container images are described in individual wiki pages on the project site. As a general guideline the following information is provided about container images:
+The IVCT version 2.0 is containerized. The IVCT container images are described in individual wiki pages on this project site. As a general guideline the following information is provided about container images:
 
 * Title
 * Image (registry URIs for the Docker images containing the service)
