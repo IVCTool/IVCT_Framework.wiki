@@ -1,6 +1,6 @@
 # Introduction
 
-After checking out the IVCT and test suites out from GitHub, and using gradle build, the IVCT needs some information to adapt to the local environment. This necessary to be able to locate all components required.
+After checking out the IVCT and test suites out from GitHub, and using gradle build, the IVCT needs some information to adapt to the local environment. This is necessary to be able to locate all components required.
 
 ## Properties file
 
