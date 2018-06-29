@@ -1,6 +1,14 @@
 # Introduction
 
-After checking out the IVCT and test suites out from GitHub, and using gradle build, the IVCT needs some information to adapt to the local environment. This is necessary to be able to locate all components required.
+After checking out the IVCT and test suites out from GitHub, and using gradle build, the IVCT needs some information to adapt to the local environment. There are several options to provide this information. 
+
+## Environment Variables
+
+The user may provide initialisation information via environment variables.
+
+## Default Settings
+
+For each configuration parameter, there is a default setting encoded in the IVCT software.
 
 ## Properties file
 
