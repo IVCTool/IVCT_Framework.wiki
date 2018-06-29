@@ -17,15 +17,19 @@ The IVCT user interfaces (UI and GUI) are using a property file called IVCT.prop
 
     #IVCT Properties File
     #Mon May 08 14:06:01 CEST 2017
-    RTI_ID=pRTI
-    IVCT_SUT_HOME_ID=C:/IVCT_Runtime/IVCTsut
-    IVCT_TS_HOME_ID=C:/IVCT_Runtime/TS_HOME
-    IVCT_BADGE_HOME_ID=C:/IVCT_Runtime/Badges
-
-    ivctcommander.queue=commands
+    IVCT_TS_HOME_ID=C\:/MSG134/DemoFolders/IVCTtestSuites
+    IVCT_SUT_HOME_ID=C\:/MSG134/DemoFolders/IVCTsut
+    IVCT_BADGE_HOME_ID=C\:/MSG134/DemoFolders/Badges
+    java.naming.factory.initial=org.apache.activemq.jndi.ActiveMQInitialContextFactory
+    logsink.user=
+    logsink.password=
     messaging.user=admin
-    messaging.pahttps://github.com/marketplacessword=password
+    messaging.password=password
     messaging.host=localhost
+    RTI_ID=pRTI
+    logsink.tcf.bindingname=ConnectionFactory
+    logsink.topic.bindingname=dynamicTopics/LogTopic.jms
+    java.naming.provider.url=tcp\://localhost\:61616
     messaging.port=61616
     jmstestrunner.queue=commands
 
@@ -41,3 +45,6 @@ The IVCT_TS_HOME_ID is the folder where the IVCT test suites are installed.
 
 The IVCT_BADGE_HOME_ID is the folder where the badges are located.
 
+## Resolve Policy
+
+The initialization procedure will start with the build in default values. After that the system will check if there the IVCT_CONF environment variable is defined. If this variable referes to a file, then this file will be used overwrite the default values. If the value referes to a folder, then the default file name 'IVCT.properties' will be used to read the properties file. Finally the system will try to read each of above mentioned parameters from the environment. If environment variables are found, they will be used to overwrite the parameters. 
