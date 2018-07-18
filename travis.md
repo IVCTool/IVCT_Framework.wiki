@@ -43,5 +43,8 @@ In order to push the built Docker Images to the Docker container registries, use
 | TNO_DOCKER_USERNAME | Username used to pull base images from TNO hosted image registry |
 | TNO_DOCKER_PASSWORD | Password for TNO Docker Username |
 
+## Build trigger restrictions
+
+It is possible to restrict Travis CI to only run for specific branches, or specific commits (for example only tagged commits). This is currently not done yet. It should be discussed for which branches Travis should run, and how it should tag the resulting Docker images accordingly.
 
 
