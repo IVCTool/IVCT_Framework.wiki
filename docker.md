@@ -12,9 +12,27 @@ The Dockerfiles for the IVCT Components utilize the distributions created by the
 
 The Testcase Runner component image extends the Pitch LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This Pitch LRC image includes some basic funtionality for a HLA federate. The LRC image exposes the LRC libraries at the $LRC_CLASSPATH classpath, and waits for the crc start before starting the TC Runner.
 
+**Environment Variables**
+
+| Environment Variable Name  | Description |
+| ------------- | ------------- |
+| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
+| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
+| LRC_MINSLEEP | Time to sleep before starting the Testcase Runner |
+| PITCH_ADVERTISE_ADDRESS | Hostname and port range to expose to the Docker host (for example 100.101.102.103:6100-6110) |
+
 ## IVCT GUI
 
 The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI Serber and GUI Frontend resulting from the Gradle build are simply added to the tomcat webapps folder.
+
+**Environment Variables**
+
+| Environment Variable Name  | Description |
+| ------------- | ------------- |
+| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
+| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
 
 ## LogSink
 
