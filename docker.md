@@ -21,9 +21,10 @@ The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI S
 LogSink extends the official JRE 8 Alpine image because it is basically a standalone Java application. The distribution zip resulting from the Gradle build is copied to the image filesystem, and the startup script from the distribution is set as the entrypoint of the image.
 
 **Environment Variables**
-| Name | Description |
-| ------------- |:--------------|
+
+| Environment Variable Name  | Description |
+| ------------- | ------------- |
 | ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
 | ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
-| IVCT_CONF | Location of the [IVCT Configuration directory (https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
 
