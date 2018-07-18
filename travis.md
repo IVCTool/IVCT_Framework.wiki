@@ -1,0 +1,47 @@
+# Travis-CI
+
+Travis-CI is a free Continuous Integration Framework for testing and deploying open source projects automatically. Travis-CI has been configured to automatically build and test the IVCT after each commit, and to build and deploy the corresponding [Docker Images](https://github.com/MSG134/IVCT_Framework/wiki/docker) for the IVCT Components.
+
+You can observe of the Travis CI environment [here](https://travis-ci.org/MSG134/IVCT_Framework) or by clicking the build <passing/failing> badge on the GitHub repository README page.
+
+# Travis-CI Configuration
+
+The Travis Build process is defined in the .travis.yml file in the root of the repository. Please see the [Travis Documentation](https://docs.travis-ci.com/user/customizing-the-build/) for details on how to use this yml file.
+
+This section will briefly outline some specifics for the IVCT Framework Travis configuration.
+
+## Caching
+
+The Travis build processes can cache files between builds to improve build time.  For the IVCT build we only cache the Gradle wrapper to prevent downloading it again for every build.
+
+## Install phase
+
+The install phase simply runs `gradle install` in the root of the IVCT_Framework repository as prescribed in the [installation instructions](https://github.com/MSG134/IVCT_Framework/wiki/gradleDoc). This builds the distributions for all IVCT Components
+
+## Build script
+
+The build script logs in to the Dockerhub and TNO hosted container registries using the encrypted environment variables specified below. It then builds the Docker images for Logsink, the Testcase Runner, the GUI and the Runtime config using the [Dockerfiles](https://github.com/MSG134/IVCT_Framework/wiki/docker) that are present in the repository. Finally the resulting images are pushed to the public Dockerhub registry.
+
+## IVCT Version Number Environment Variable
+
+```
+env:
+  matrix:
+  - VERSION=1.0.1
+```
+
+In the env section a version number is defined. This version number is used for copying the correct distribution zips by providing it as input to the Docker image build commands. Additionally it is used for tagging the Docker images before pushing it to the [MSG 134 Dockerhub Container registry](https://hub.docker.com/u/msg134/dashboard/). 
+
+## Encrypted Environment Variables for Docker image registries
+
+In order to push the built Docker Images to the Docker container registries, usernames and credentials need to be specified. These are specified in the .travis.yml by using so called encrypted environment variables. Please read the [documentation](https://docs.travis-ci.com/user/environment-variables/#Defining-encrypted-variables-in-.travis.yml) on how to define encrypted variables. The encrypted variables used in the IVCT Framework build are:
+
+| Environment Variable Name  | Description |
+| ------------- | ------------- |
+| DOCKER_USERNAME | Username used to push images to the Dockerhub image registry |
+| DOCKER_PASSWORD | Password for Docker Username |
+| TNO_DOCKER_USERNAME | Username used to pull base images from TNO hosted image registry |
+| TNO_DOCKER_PASSWORD | Password for TNO Docker Username |
+
+
+
