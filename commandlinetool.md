@@ -92,6 +92,28 @@ to start the program. Continue by using the commands explained below.
 
 
 ## Commands
+
+### addSUT (asut) sut "description text quoted" "vendor text quoted"
+Add a SUT to the SUT folder. The description and vendor must always be quoted, since blanks
+allowed in these fields. It will create an initial CS.json file with
+the values SUT name, SUT description and vendor id. Sets the SUT as active
+SUT.
+
+### modifySUT (msut) sut "description text quoted" "vendor text quoted"
+Modify the values SUT description and vendor id. The description and vendor
+must always be quoted, since blanks allowed in these fields. It will modify
+CS.json file with the values of SUT description and vendor id.
+
+### listBadges (lbg) - list all available badges
+Lists the all the Badges available in the badge folder. It is useful to
+call this method before adding badges in order to get the right badge names.
+
+### addBadge (abg) badge ... badge
+Adds the badge(s) to the active SUT.
+
+### deleteBadge (dbg) badge ... badge
+Delete one or more badges from the active SUT.
+
 ### listSUT (lsut)
 Give the list of SUT specific folders currently available. The SUT files and folders are expected to be copied into the folder specified by the _sutDir_ in the _IVCTconfig.xml_ file using a standard file management tool. The name of the folder will be used as the reference to the SUT during testing.
 ### setSUT (ssut)
@@ -115,10 +137,6 @@ Sets the log level for filtering log messages created by the test case.
 List the verdicts of the current session. A chronologically ordered list of test case verdicts will be displayed. Duplicate test cases will appear in the sequence in the order they were run. Where a comment was assigned in a test case for the verdict, the comment will also be displayed. 
 ### status (s)
 Displays currently available information about the test session e.g. SUT name, test suite name, test schedule / case name.
-### terse (t)
-Display only important session information of command execution
-### verbose (v)
-Display detailed session information of command execution
 ### quit (q)
 End the command line program. A force quit dialogue has been implemented to allow the UI to be exited when a test case crashes.
 ### help (h)
@@ -133,7 +151,7 @@ There are three threads:
 
 3.	A thread to process commands entered asynchronously. The main thread is thus free to accept a restricted range of commands.
 
-## Sample Test Session
+## Usage of Management Commands
 
 A command is shown in **shown in bold**, "-->" means the following value was returned ie.
 
@@ -142,39 +160,61 @@ A command is shown in **shown in bold**, "-->" means the following value was ret
 
 --> _Response_
 
+**asut hw_iosb "HelloWorld system under federate for IVCT demonstration" "Fraunhofer IOSB"**
 
+**msut hw_iosb "HelloWorld system under federate for IVCT demonstration" "Fraunhofer IOSB"**
 
-An extract of an actual Test Session is shown below:
+**lbg**
+
+`-->	TS_HLA_EncodingRulesTester-2017`
+
+`-->	HelloWorld-1.0.1`
+
+**abg HelloWorld-1.0.1 TS_HLA_EncodingRulesTester-2017**
+
+**dbg HelloWorld-1.0.1 TS_HLA_EncodingRulesTester-2017**
 
 **h**
 
+`-->	addSUT (asut) sut "description text quoted" "vendor text quoted"- add an SUT`
+
+`-->	modifySUT (msut) sut "description text quoted" "vendor text quoted"- modify an SUT`
+
+`-->	listBadges (lbg) - list all available badges`
+
+`-->	addBadge (abg) badge ... badge - add one or more badges to SUT`
+
+`-->	deleteBadge (dbg) badge ... badge - delete one or more badges from SUT`
+
 `-->	listSUT (lsut) - list SUT folders`
 
-`setSUT (ssut) - set active SUT`
+`-->	setSUT (ssut) - set active SUT`
 
-`listTestSchedules (lts) - list the available test schedules for the test suite`
+`-->	listTestSchedules (lts) - list the available test schedules for the test suite`
 
-`startTestSchedule (sts) - start the named test schedule`
+`-->	startTestSchedule (sts) - start the named test schedule`
 
-`abortTestSchedule (ats) - abort the running test schedule`
+`-->	abortTestSchedule (ats) - abort the running test schedule`
 
-`listTestCases (ltc) - list the available test cases for the test suite`
+`-->	listTestCases (ltc) - list the available test cases for the test suite`
 
-`startTestCase (stc) - start the named test case`
+`-->	startTestCase (stc) - start the named test case`
 
-`abortTestCase (atc) - abort the running test case`
+`-->	abortTestCase (atc) - abort the running test case`
 
-`setLogLevel (sll) - set the log level for logging - error, warning, debug, info`
+`-->	setLogLevel (sll) - set the log level for logging - error, warning, debug, info`
 
-`listVerdicts (lv) - list the verdicts of the current session`
+`-->	listVerdicts (lv) - list the verdicts of the current session`
 
-`status (s) - display status information`
+`-->	status (s) - display status information`
 
-`terse (t) - display only important session information`
+`-->	quit (q) - quit the program`
 
-`verbose (v) - display detailed session information`quit (q) - quit the program.``
+`-->	help (h) - display the help information`
 
-`help (h) - display the help information`
+## Sample Test Session
+
+An extract of an actual Test Session is shown below:
 
 **lsut**
 
