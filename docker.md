@@ -10,7 +10,7 @@ The Dockerfiles for the IVCT Components utilize the distributions created by the
 
 ## TC Runner (TC.exec)
 
-The Testcase Runner component image extends the Pitch LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This Pitch LRC image includes some basic funtionality for a HLA federate. The LRC image exposes the LRC libraries at the $LRC_CLASSPATH classpath, and waits for the crc start before starting the TC Runner.
+The Testcase Runner component image extends the Pitch LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This Pitch LRC image includes basic functionality to launch an HLA federate. The LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRAYPATH. It also provides several environment variable to control the behavior of the LRC. For more information see the LRC image documentation.
 
 **Environment Variables**
 
@@ -19,8 +19,8 @@ The Testcase Runner component image extends the Pitch LRC image hosted in the **
 | ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
 | ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
 | IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
-| LRC_MINSLEEP | Time to sleep before starting the Testcase Runner |
-| PITCH_ADVERTISE_ADDRESS | Hostname and port range to expose to the Docker host (for example 100.101.102.103:6100-6110) |
+
+For more environment variables see the LRC image documentation.
 
 ## IVCT GUI
 
