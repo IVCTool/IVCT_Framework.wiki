@@ -10,7 +10,7 @@ The Dockerfiles for the IVCT Components utilize the distributions created by the
 
 ## TC Runner (TC.exec)
 
-The Testcase Runner component image extends the Pitch LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This Pitch LRC image includes basic functionality to launch an HLA federate. The LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRAYPATH. It also provides several environment variable to control the behavior of the LRC. For more information see the LRC image documentation.
+The Testcase Runner component image extends the Pitch LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This Pitch LRC image includes basic functionality to launch an HLA federate. The LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRARYPATH. It also provides several environment variable to control the behavior of the LRC. For more information see the LRC image documentation.
 
 **Environment Variables**
 
