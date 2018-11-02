@@ -6,6 +6,7 @@ This will be the place for all framework and test cases developers to get inform
 * [[IVCT Module Overview]]
 * [[Prerequisites for participating in IVCT_Framework development|prerequisites]]
 * [[Guidelines for branching and merging|Branching and Merging]]
+* [[IVCT Information Model (draft for discussion)]]
 
 ## Building the software
 * [[Building the IVCT_Framework with gradle|gradleDoc]]
