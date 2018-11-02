@@ -2,4 +2,4 @@ The IVCT framework is defining a set of elementes to describe system under test 
 
 The image below gives an overview
 
-![](Data Model)
+![Data Model](images/DataModel.png)
