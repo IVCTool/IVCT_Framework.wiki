@@ -14,17 +14,17 @@ The HelloWorld badge is an example for a badge file:
        "description"	:	"This is a simple example for capability badge to test the compliance of an federate to the hello world federation.",
         "dependency"	:	[],
         "requirements"	:	[
-		{
-			"id"			:	"IR-HW-0001",
-			"description"	:	"Test population growing rate",
-			"TC"			:	"de.fraunhofer.iosb.tc_helloworld.TC0001"
-		},
-		{
-			"id"			:	"IP-HW-0002",
-			"description"	:	"Test inter-country communication",
-			"TC"			:	"de.fraunhofer.iosb.tc_helloworld.TC0002"
-		}
-	] 
+            {
+                "id"			:	"IR-HW-0001",
+                "description"	:	"Test population growing rate",
+                "TC"			:	"de.fraunhofer.iosb.tc_helloworld.TC0001"
+            },
+            {
+                "id"			:	"IP-HW-0002",
+                "description"	:	"Test inter-country communication",
+                 "TC"			:	"de.fraunhofer.iosb.tc_helloworld.TC0002"
+            }
+        ] 
     }
 
 
