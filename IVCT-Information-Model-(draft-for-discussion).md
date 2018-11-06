@@ -4,6 +4,8 @@ The image below gives an overview
 
 ![Data Model](images/DataModel.png)
 
+![Data Model](images/DataModel.png)
+
 The information is split into several JSON files for easier maintenance. The badge definitions are imported from the badge information management systems. 
 The HelloWorld badge is an example for a badge file:
 
