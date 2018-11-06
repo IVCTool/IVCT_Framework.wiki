@@ -17,12 +17,12 @@ The HelloWorld badge is an example for a badge file:
             {
                 "id": "IR-HW-0001",
                 "description": "Test population growing rate",
-                "ATC": "...pseudo code..."
+                "ATC": "Observe the federate for a fixed number of cycles and compare the latest received value with the previously received value plus the fixed percentage and a small tolerence for each cycle."
             },
             {
                 "id": "IP-HW-0002",
                 "description": "Test inter-country communication",
-                 "ATC": "...pseudo code..."
+                 "ATC": "..."
             }
         ] 
     }
