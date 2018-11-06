@@ -17,12 +17,12 @@ The HelloWorld badge is an example for a badge file:
             {
                 "id": "IR-HW-0001",
                 "description": "Test population growing rate",
-                "TC": "de.fraunhofer.iosb.tc_helloworld.TC0001"
+                "ATC": "...pseudo code..."
             },
             {
                 "id": "IP-HW-0002",
                 "description": "Test inter-country communication",
-                 "TC": "de.fraunhofer.iosb.tc_helloworld.TC0002"
+                 "ATC": "...pseudo code..."
             }
         ] 
     }
