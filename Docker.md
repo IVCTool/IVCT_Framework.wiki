@@ -14,11 +14,12 @@ The Testcase Runner component image extends the Pitch LRC image hosted in the **
 
 **Environment Variables**
 
-| Environment Variable Name  | Description |
-| ------------- | ------------- |
-| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
-| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
-| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
+| Environment Variable Name  | Description | Default if not set |
+| ------------- | ------------- | ------------- |
+| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
+| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) | ? |
+| SETTINGS_DESIGNATOR | The RTI specific settings used when connecting to the Local RTI Component | null (empty string) |
 
 For more environment variables see the LRC image documentation.
 
