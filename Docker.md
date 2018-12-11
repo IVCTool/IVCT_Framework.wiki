@@ -29,11 +29,11 @@ The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI S
 
 **Environment Variables**
 
-| Environment Variable Name  | Description |
-| ------------- | ------------- |
-| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
-| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
-| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
+| Environment Variable Name  | Description | Default if not set |
+| ------------- | ------------- | ------------- |
+| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
+| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) | ? |
 
 ## LogSink
 
@@ -41,9 +41,9 @@ LogSink extends the official JRE 8 Alpine image because it is basically a standa
 
 **Environment Variables**
 
-| Environment Variable Name  | Description |
-| ------------- | ------------- |
-| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host |
-| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host |
-| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) |
+| Environment Variable Name  | Description | Default if not set |
+| ------------- | ------------- | ------------- |
+| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
+| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
+| IVCT_CONF | Location of the [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration) | ? |
 
