@@ -24,13 +24,13 @@ The Testcase Runner component image extends the (Pitch, Mak) LRC image hosted in
 For more environment variables see the LRC image documentation.
 
 The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. For example to set the Pitch CRC address to hostname `crc` and port `8989`, use the following value:
-````
-crcAddress=crc:8989
-````
+
+`crcAddress=crc:8989`
+
 And to set the MaK RTI Exec address to hostname `rtiexec` and port `4000`, use the following value:
-````
-(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")
-````
+
+`(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")`
+
 
 ## IVCT GUI
 
