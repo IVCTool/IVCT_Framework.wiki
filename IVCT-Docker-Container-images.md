@@ -19,9 +19,18 @@ The Testcase Runner component image extends the Pitch LRC image hosted in the **
 | ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
 | ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
 | IVCT_CONF | References either a directory with the properties file named `IVCT.properties` or to the properties file itself. See also [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration). | Default properties |
-| SETTINGS_DESIGNATOR | The RTI specific settings used when connecting to the Local RTI Component | null (empty string) |
+| SETTINGS_DESIGNATOR | The RTI specific settings used when connecting to the Local RTI Component | Empty string. |
 
 For more environment variables see the LRC image documentation.
+
+The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. For example to set the Pitch CRC address to hostname `crc` and port `8989`, use the following value:
+````
+crcAddress=crc:8989
+````
+And to set the MaK RTI Exec address to hostname `rtiexec` and port `4000`, use the following value:
+````
+(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")
+````
 
 ## IVCT GUI
 
