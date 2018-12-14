@@ -23,14 +23,27 @@ The Testcase Runner component image extends the (Pitch, Mak) LRC image hosted in
 
 For more environment variables see the LRC image documentation.
 
-The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. For example to set the Pitch CRC address to hostname `crc` and port `8989`, use the following value:
+The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. 
 
-`crcAddress=crc:8989`
+### MaK RTI
+For the MaK RTI the exact syntax of the settings designator is: ``RTI_RID_FILE pathToRIDFile # {lisp_expression}*``.
 
-And to set the MaK RTI Exec address to hostname `rtiexec` and port `4000`, use the following value:
+Where:
+* RTI_RID_FILE is optional. If included, the RTI_RID_FILE must be the first token in the string. The RID text following the token up to the '#' delimiter character is taken as the RID file name. If the # is omitted, then the remainder of the string text is used as the file name.
+* The '#' deliminator is followed by zero or more lisp expressions.
+
+To set an alternate MaK RID file (which must be volume mounted into the container) and to set the MaK RTI Exec address to host `rtiexec` and port `4000`, use the following string value: 
+
+``RTI_RID_FILE /path/to/myRIDfile.mtl # (setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")``
+
+To just set the MaK RTI Exec address to `rtiexec` and port `4000`, use the following value:
 
 `(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")`
 
+### Pitch RTI
+To set the Pitch CRC address to hostname `crc` and port `8989`, use the following value:
+
+`crcAddress=crc:8989`
 
 ## IVCT GUI
 
