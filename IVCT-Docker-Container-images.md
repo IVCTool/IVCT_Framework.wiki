@@ -26,7 +26,7 @@ For more environment variables see the LRC image documentation.
 The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. 
 
 ### MaK RTI
-For the MaK RTI the exact syntax of the settings designator is: ``RTI_RID_FILE pathToRIDFile # {lisp_expression}*``.
+For the MaK RTI the exact syntax of the settings designator is: ``RTI_RID_FILE /path/to/myRIDfile.mtl # {lisp_expression}*``.
 
 Where:
 * RTI_RID_FILE is optional. If included, the RTI_RID_FILE must be the first token in the string. The RID text following the token up to the '#' delimiter character is taken as the RID file name. If the # is omitted, then the remainder of the string text is used as the file name.
