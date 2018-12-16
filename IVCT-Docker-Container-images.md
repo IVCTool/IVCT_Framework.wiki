@@ -10,7 +10,7 @@ The Dockerfiles for the IVCT Components utilize the distributions created by the
 
 ## TC Runner (TC.exec)
 
-The Testcase Runner component image extends the (Pitch, Mak) LRC image hosted in the **app-docker136.hex.tno.nl** Docker registry. This LRC image includes basic functionality to launch an HLA federate. The LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRARYPATH. It also provides several environment variables to control the behavior of the LRC. For more information see the LRC image documentation.
+The Testcase Runner component image extends a Local RTI Component (LRC) image hosted in the **app-docker136.hex.tno.nl** Docker registry. The LRC image is a minimal image and provides basic functionality to launch an HLA federate application. Several LRC images are available for different RTI implementations (Pitch, Mak, Portico) and Linux distributions (Alpine, Debian, CentOS). Each LRC image includes a Java JRE. An LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRARYPATH and provides several environment variables to control the behavior of the LRC. For more information see the LRC image documentation.
 
 **Environment Variables**
 
@@ -23,9 +23,10 @@ The Testcase Runner component image extends the (Pitch, Mak) LRC image hosted in
 
 For more environment variables see the LRC image documentation.
 
-The value of the `SETTINGS_DESIGNATOR` is a LRC specific string that is passed into the RTI connect call. For the format of the string please refer to the RTI documentation. 
+### Local Setttings Dsignator
+The value of `SETTINGS_DESIGNATOR` is a RTI-implementation specific string that the TC Runner uses when connecting to the RTI. The settings designator refers to a set of LRC settings that override the default settings for the LRC. For the format of the string please refer to the RTI documentation. If no value is provided then the settings designator defaults to an empty string, meaning that none of the default settings are overriden.
 
-### MaK RTI
+#### MaK RTI settings designator
 For the MaK RTI the exact syntax of the settings designator is: ``RTI_RID_FILE /path/to/myRIDfile.mtl # {lisp_expression}*``.
 
 Where:
@@ -40,10 +41,21 @@ To just set the MaK RTI Exec address to `rtiexec` and port `4000`, use the follo
 
 `(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")`
 
-### Pitch RTI
-To set the Pitch CRC address to hostname `crc` and port `8989`, use the following value:
+#### Pitch RTI settings designator
+For the Pitch RTI the settings designator refers to either the Central RTI Component (CRC), or to a local settings designator file.
 
-`crcAddress=crc:8989`
+Depending on the CRC mode, the format of the CRC reference is:
+* Direct mode: ``crcAddress=<CRC-address>:<port>``
+* Booster mode: ``crcAddress=<CRC-name>@<local-booster-address>:<port>``
+
+For example, to set the Pitch CRC address to hostname `crc` and port `8989`, use the following value: `crcAddress=crc:8989`
+
+When specifying a local settings designator file, such as "MySpecialSettings", the LRC will search for additional settings as follows:
+* First, it will look for a file named "MySpecialSettings.lsd" in ``/etc/prti1516e``.
+* Then it will look for a file named "MySpecialSettings.lsd" in the home directory of the user ``/root``.
+* Then it will look for a file named "MySpecialSettings.lsd" in the working directory of the federate application.
+
+Any settings that it manages to read from the file in those three locations will be overriding the default settings, and in case there are settings available in several of these locations they will override each other in the same order as the files are read. If no local settings designator file is specified, the LRC will look for a file named “default.lsd”, in the same search order as above.
 
 ## IVCT GUI
 
