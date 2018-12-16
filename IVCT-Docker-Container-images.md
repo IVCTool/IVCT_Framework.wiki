@@ -23,7 +23,7 @@ The Testcase Runner component image extends a Local RTI Component (LRC) image ho
 
 For more environment variables see the LRC image documentation.
 
-### Local Setttings Dsignator
+### Local Setttings Designator
 The value of `SETTINGS_DESIGNATOR` is a RTI-implementation specific string that the TC Runner uses when connecting to the RTI. The settings designator refers to a set of LRC settings that override the default settings for the LRC. For the format of the string please refer to the RTI documentation. If no value is provided then the settings designator defaults to an empty string, meaning that none of the default settings are overriden.
 
 #### MaK RTI settings designator
