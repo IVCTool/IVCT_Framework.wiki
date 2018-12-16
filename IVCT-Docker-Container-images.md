@@ -26,6 +26,8 @@ For more environment variables see the LRC image documentation.
 ### Local Setttings Designator
 The value of `SETTINGS_DESIGNATOR` is a RTI-implementation specific string that the TC Runner uses when connecting to the RTI. The settings designator refers to a set of LRC settings that override the default settings for the LRC. For the format of the string please refer to the RTI documentation. If no value is provided then the settings designator defaults to an empty string, meaning that none of the default settings are overriden.
 
+Note that the LRC image provides the possibility to set some of the default settings via LRC environment variables. These will be overriden by any settings provided in the settings designator.
+
 #### MaK RTI settings designator
 For the MaK RTI the exact syntax of the settings designator is: ``RTI_RID_FILE /path/to/myRIDfile.mtl # {lisp_expression}*``.
 
