@@ -41,6 +41,8 @@ To just set the MaK RTI Exec address to `rtiexec` and port `4000`, use the follo
 
 `(setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")`
 
+Note that if no MaK RTI Exec address is provided in the settings designator, the default address is used. The default address can be set via the MAK LRC environment variables.
+
 #### Pitch RTI settings designator
 For the Pitch RTI the settings designator refers to either the Central RTI Component (CRC), or to a local settings designator file.
 
@@ -49,6 +51,8 @@ Depending on the CRC mode, the format of the CRC reference is:
 * Booster mode: ``crcAddress=<CRC-name>@<local-booster-address>:<port>``
 
 For example, to set the Pitch CRC address to hostname `crc` and port `8989`, use the following value: `crcAddress=crc:8989`
+
+Note that if no CRC address is provided in the settings designator, the default address is used. The default address can be set via the Pitch LRC environment variables.
 
 When specifying a local settings designator file, such as "MySpecialSettings", the LRC will search for additional settings as follows:
 * First, it will look for a file named "MySpecialSettings.lsd" in ``/etc/prti1516e``.
