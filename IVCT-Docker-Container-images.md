@@ -37,6 +37,8 @@ Where:
 * RTI_RID_FILE is optional. If included, the RTI_RID_FILE must be the first token in the string. The RID text following the token up to the '#' delimiter character is taken as the RID file name. If the # is omitted, then the remainder of the string text is used as the file name.
 * The '#' deliminator is followed by zero or more lisp expressions.
 
+If no RTI_RID_FILE is specified in the settings designator then the default RID file present in the LRC image is used. The default RID file is configured for strict RTI compliance and matches with the RID file in the RTI Exec image. So, when using an alternate RID file the settings in the file must be carefully reviewed.
+
 To set an alternate MaK RID file (which must be volume mounted into the container) and to set the MaK RTI Exec address to host `rtiexec` and port `4000`, use the following string value: 
 
     RTI_RID_FILE /path/to/myRIDfile.mtl # (setqb RTI_tcpPort 4000) (setqb RTI_tcpForwarderAddr \"rtiexec\")
