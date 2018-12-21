@@ -11,7 +11,7 @@ The Travis Build process is defined in the .travis.yml file in the root of the r
 The build automation with Travis as setup for the IVCT requires several user accounts to be in place, with encoded credentials in the .travis.yml file:
 - Docker Hub account (ivctci)
 - TNO MSaaS Registry account (ivct)
-- Maven Central account (at the moment pushed manually)
+- Maven Central Repository account (at the moment pushed manually)
 
 and obviously a GitHub and Travis account.
 
