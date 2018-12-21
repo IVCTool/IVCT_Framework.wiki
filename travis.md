@@ -31,13 +31,11 @@ The build script logs in to the Dockerhub and TNO hosted container registries us
 
 ## IVCT Version Number Environment Variable
 
-```
-env:
-  matrix:
-  - VERSION=1.0.1
-```
+The travis.yml determines the current version of the IVCT automatically from the gradle configuration by using a grep command:
 
-In the env section a version number is defined. This version number is used for copying the correct distribution zips by providing it as input to the Docker image build commands. Additionally it is used for tagging the Docker images before pushing it to the [MSG 134 Dockerhub Container registry](https://hub.docker.com/u/msg134/dashboard/). 
+`export VERSION=$(grep "ivctVersion" ./.shared/libraries.gradle | awk '{print $3}' | tr -d \')`
+
+This version number it is used together with the branch name (master or development) for tagging the Docker images before pushing it to the [IVCT Dockerhub Container registry](https://hub.docker.com/u/ivct/dashboard/). 
 
 ## Encrypted Environment Variables for Docker image registries
 
