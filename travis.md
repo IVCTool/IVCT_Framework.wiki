@@ -8,6 +8,13 @@ You can observe of the Travis CI environment [here](https://travis-ci.org/MSG134
 
 The Travis Build process is defined in the .travis.yml file in the root of the repository. Please see the [Travis Documentation](https://docs.travis-ci.com/user/customizing-the-build/) for details on how to use this yml file.
 
+The build automation with Travis as setup for the IVCT requires several user accounts to be in place, with encoded credentials in the .travis.yml file:
+- Docker Hub account (ivctci)
+- TNO MSaaS Registry account (ivct)
+- Maven Central account (at the moment pushed manually)
+
+and obviously a GitHub account.
+
 This section will briefly outline some specifics for the IVCT Framework Travis configuration.
 
 ## Caching
