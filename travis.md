@@ -13,7 +13,7 @@ The build automation with Travis as setup for the IVCT requires several user acc
 - TNO MSaaS Registry account (ivct)
 - Maven Central account (at the moment pushed manually)
 
-and obviously a GitHub account.
+and obviously a GitHub and Travis account.
 
 This section will briefly outline some specifics for the IVCT Framework Travis configuration.
 
