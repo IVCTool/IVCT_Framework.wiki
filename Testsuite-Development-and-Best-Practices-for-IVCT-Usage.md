@@ -1,5 +1,3 @@
-Best Practices for Testsuite Development
-
 # Testsuite Development
 
 This wiki describes the various aspects of testcase development and testing to produce a testsuite for IVCT.
