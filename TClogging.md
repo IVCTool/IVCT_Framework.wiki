@@ -1,4 +1,4 @@
-#Test case logging
+# Test case logging
 
 Test case logging is a very important function of the IVCT. It is used during development of test cases, documentation of a conformance test execution and debugging of test federate behaviour.
 
