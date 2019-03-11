@@ -4,17 +4,26 @@ This wiki describes the various aspects of testcase development and testing to p
 
 ## Inheritance
 
-An IVCT testcase extends the AbstractTestCase class which provides the framework for the testcase. The AbstractTestCase class forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections. The testcase writer should try to only have the code in the testbody which is applicable to the test purpose: in this way a FAILED verdict applies to the testpurpose and not to any other problem. If an error occurs in the preamble or postamble, the verdict shall be INCONCLUSIVE. The AbstractTestCase class also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run.
+An IVCT testcase extends the AbstractTestCase class which provides the framework for the testcase. The AbstractTestCase class forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections.
 
-## Testsuite Libaray
+_Best Practice_: The testcase writer should try to only have the code in the testbody which is applicable to the test purpose: in this way a FAILED verdict applies to the testpurpose and not to any other problem. If an error occurs in the preamble or postamble, the verdict shall be INCONCLUSIVE.
 
-A testcase generally needs a specific set of support methods to perform either complex sequences of teststeps, or complex test logic or other code which is used in more than one testcase. The parsing the the TcParam.json value is also done in this library.
+_Best Practice_: The AbstractTestCase class also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run. The logic for this may be relatively complex or even not applicable in case of purely monitoring test case - the test case writer should decide what is useful and implement this accordingly.
+
+## Testsuite Library
+
+A testcase generally needs a specific set of support methods to perform either complex sequences of teststeps, or complex test logic or other code which is used in more than one testcase. The parsing of the testcase configuration files is also done in this library.
+
+_Best Practice_: There is an example of such code in MSG134/TS_HelloWorld/src/main/java/de/fraunhofer/iosb/tc_lib_helloworld to show how this can be done.
 
 ## Logging
 The Logback logging framework is used to perform testcase logging. The testsystem provides the functionality of dynamically setting the logging level.
-The testcase writer shall provide the test purpose and operating instructions for the test system operator. These texts will be logged in the testcase log and form part of the testcase report.
+
+_Best Practice_: The testcase writer shall provide the test purpose and operating instructions for the test system operator. These texts will be logged in the testcase log and form part of the testcase report.
+
 The IVCT IVCT_LoggingFederateAmbassador and IVCT_RTIambassador classes are be used for any RTI calls. These classes encapsulate the RTI calls and perform logging of the parameters used in each call.
-The testcase should display its progess as an estimated percentage of expected running time.
+
+_Best Practice_: The testcase should display its progess as an estimated percentage of expected running time.
 
 ## Compilation
 
@@ -22,10 +31,13 @@ The testsuite gradle files should use https://oss.sonatype.org/content/repositor
 
 ## Configuration
 
-The SUT Conformance Statement
+### The SUT Conformance Statement
 The IVCT Testsystem selects the testcases applicable to an SUT by reading the Badges stated in the SUT conformance statement.
-There is a certain standard logic used by gradle for copying files into an install directory: whatever is found in src/main/resources is included in the installed jar file. This makes it somewhat difficult for a user to edit: which may be alright for FOM/SOM files, but not for other configuration files. In this case, there should be sample files with some sample parameters made available outside of the jar files.
-A testcase needs
+
+### The SUT Configuration files
+Each testsuite requires one or more files to help configure the executable testcase. The file used for SUT specific configuration information should be called TcParam.json - this file will be read by the GUI and the content may be edited within the GUI interface. This file should be provided within the _testsuite_/src/main/resources folder. Other configuration files may be provided as template samples within the testsuite, but these will not be editable within the GUI - the mechanism will be that the SUT Vendor takes a copy of these files and and import function within GUI will copy the files provided by the SUT Vendor into the SUT specific folder managed by the IVCT Test System. Until this mechanism is available the files have to be copied manually.
+There is a certain standard logic used by gradle for copying files into the install directory: whatever is found in src/main/resources is included in the install jar file. This makes it somewhat difficult for a user to edit: which may be alright for FOM files, but not for other configuration files such as the SOM file. In this case, there should be sample files with some sample parameters made available outside of the jar files.
+A testcase typically needs
 1. The FOM/SOM files needed for the HLA Federation
 2. The TcParam.json 
 
