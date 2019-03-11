@@ -2,17 +2,21 @@
 
 This wiki describes the various aspects of testcase development and testing to produce a testsuite for IVCT.
 
+The MSG134/TS_HelloWorld repository shows examples of much of the logic described below.
+
 ## Inheritance
 
 An IVCT testcase extends the AbstractTestCase class which provides the framework for the testcase. The AbstractTestCase class forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections.
 
 _Best Practice_: The testcase writer should try to only have the code in the testbody which is applicable to the test purpose: in this way a FAILED verdict applies to the testpurpose and not to any other problem. If an error occurs in the preamble or postamble, the verdict shall be INCONCLUSIVE.
 
-_Best Practice_: The AbstractTestCase class also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run. The logic for this may be relatively complex or even not applicable in case of purely monitoring test case - the test case writer should decide what is useful and implement this accordingly.
+The AbstractTestCase class also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run. _See Logging below._
 
 ## Testsuite Library
 
-A testcase generally needs a specific set of support methods to perform either complex sequences of teststeps, or complex test logic or other code which is used in more than one testcase. The parsing of the testcase configuration files is also done in this library.
+A testcase generally needs a specific set of support methods to perform either complex sequences of teststeps, or complex test logic or other code which is used in more than one testcase.
+
+The parsing of the testcase configuration files is also done in this library.
 
 _Best Practice_: There is an example of such code in MSG134/TS_HelloWorld/src/main/java/de/fraunhofer/iosb/tc_lib_helloworld to show how this can be done.
 
@@ -23,7 +27,7 @@ _Best Practice_: The testcase writer shall provide the test purpose and operatin
 
 The IVCT IVCT_LoggingFederateAmbassador and IVCT_RTIambassador classes are be used for any RTI calls. These classes encapsulate the RTI calls and perform logging of the parameters used in each call.
 
-_Best Practice_: The testcase should display its progess as an estimated percentage of expected running time.
+_Best Practice_: The testcase should display its progess as an estimated percentage of expected running time.  The logic for this may be relatively complex or even not applicable in case of purely monitoring test case - the test case writer should decide what is useful and implement this accordingly.
 
 ## Compilation
 
@@ -58,9 +62,13 @@ The test engine provides the environment to start and monitor a testcase. The te
 
 It is recommended that a test federate be produced to reflect the behaviour expected or deliberately false behaviour by a testcase. This will help the testcase writer to verify if the testcase is complete by checking the various possible behaviours of an SUT.
 
-## Junit
+### Junit
 
 For each method in the testsuite library, check if making a junit test is appropriate and feasible.
+
+### Test Federate
+
+In many cases it is possible to write a test federate which will provide the correct/incorrect behaviour required to test the various testcase evaluation methods. This federate should be provided in the repository as source code.
 
 ## Docker
 
