@@ -4,6 +4,94 @@ This wiki describes the various aspects of testcase development and testing to p
 
 The MSG134/TS_HelloWorld repository shows examples of much of the logic described below.
 
+## Source Code Repository
+
+The IVCT project uses GitHub as its repository. The IVCT test engine is found in the IVCT_Framework repository.
+
+In GitHub a testsuite is another repository at the directory level. A name has to be assigned to this repository.
+
+_Best Practice_: A new testsuite should have the prefix TS_ to denote that it is a testsuite.
+
+A new repository is created by the IVCT administrator and access rights for read/write to this repository have to be granted to the programmers developing the new test suite.
+
+_Best Practice_:  A clone should be made of this empty repository into a development environment.
+
+Option 1: Build up the new testsuite by creating all the necessary components one-by-one.
+
+Option 2: A clone can be made of the TS_HelloWorld repository, the .git folder should be deleted and the remaining TS_HelloWorld files copied into the empty repository. All the existing classes (which also means the corresponding file names) and necessary gradle files should be changed to reflect the desired classes. After examining the code to get a good understanding of the structure, all unwanted HelloWorld specific code may be removed. This may avoid some problems compared to building the testsuite from scratch.
+
+The testsuite developers should create a work plan to meet their needs.
+
+### _Best Practice_:  Folder Structure: The _TEST_SUITE_ folder structure is as follows:
+
+_TEST_SUITE_ (Test federate source: optional)
+
+_TEST_SUITE_/_TEST_SUITE_/src
+
+_TEST_SUITE_/src/main
+
+_TEST_SUITE_/src/main/java
+
+_TEST_SUITE_/src/main/java/_CLASS_STRUCTURE..._ (Test federate source)
+
+_TEST_SUITE_/src/main/resources (Test federate resources)
+
+_TS_TEST_SUITE_ (Testsuite source)
+
+_TS_TEST_SUITE_/src
+
+_TS_TEST_SUITE_/src/main
+
+_TS_TEST_SUITE_/src/main/java
+
+_TS_TEST_SUITE_/src/main/java/_CLASS_STRUCTURE..._
+
+_TS_TEST_SUITE_/src/main/java/_CLASS_STRUCTURE..._/tc_test_suite (Testcase source)
+
+_TS_TEST_SUITE_/src/main/java/_CLASS_STRUCTURE..._/tc_lib_test_suite (Testcase library source)
+
+_TS_TEST_SUITE_/src/main/resources (Testsuite resources)
+
+### _EXAMPLE_: The HelloWorld folder structure is as follows:
+
+HelloWorld (Test federate source)
+
+HelloWorld/src
+
+HelloWorld/src/main
+
+HelloWorld/src/main/java
+
+HelloWorld/src/main/java/de
+
+HelloWorld/src/main/java/de/fraunhofer
+
+HelloWorld/src/main/java/de/fraunhofer/iosb
+
+HelloWorld/src/main/java/de/fraunhofer/iosb/helloworld (Test federate source)
+
+HelloWorld/src/main/resources (Test federate resources)
+
+TS_HelloWorld (Testsuite source)
+
+TS_HelloWorld/src
+
+TS_HelloWorld/src/main
+
+TS_HelloWorld/src/main/java
+
+TS_HelloWorld/src/main/java/de
+
+TS_HelloWorld/src/main/java/de/fraunhofer
+
+TS_HelloWorld/src/main/java/de/fraunhofer/iosb
+
+TS_HelloWorld/src/main/java/de/fraunhofer/iosb/tc_helloworld (Testcase source)
+
+TS_HelloWorld/src/main/java/de/fraunhofer/iosb/tc_lib_helloworld (Testcase library source)
+
+TS_HelloWorld/src/main/resources (Testsuite resources)
+
 ## Inheritance
 
 An IVCT testcase extends the AbstractTestCase class which provides the framework for the testcase. The AbstractTestCase class forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections.
@@ -60,7 +148,7 @@ The test engine provides the environment to start and monitor a testcase. The te
 
 ## Testing the Testcase
 
-It is recommended that a test federate be produced to reflect the behaviour expected or deliberately false behaviour by a testcase. This will help the testcase writer to verify if the testcase is complete by checking the various possible behaviours of an SUT.
+The test case should be tested as far as possible in a systematic manner. This increases the quality of the testcase by exercising various test functions in manner which may not occur very often otherwise.
 
 ### Junit
 
@@ -68,7 +156,9 @@ For each method in the testsuite library, check if making a junit test is approp
 
 ### Test Federate
 
-In many cases it is possible to write a test federate which will provide the correct/incorrect behaviour required to test the various testcase evaluation methods. This federate should be provided in the repository as source code.
+It is recommended that a test federate be produced to reflect the correct behaviour expected or deliberately false behaviour to be caught by a testcase. This will help the testcase writer to verify if the testcase is complete by checking the various possible behaviours of an SUT.
+
+This federate should be provided in the repository as source code.
 
 ## Docker
 
