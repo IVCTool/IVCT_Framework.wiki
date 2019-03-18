@@ -26,7 +26,6 @@ This will be the place for all framework and test cases developers to get inform
 * [[Reading and understanding Test Case logfiles]]
 
 ## Extending the framework
-* [[Testsuite Development and Best Practices for IVCT Usage]]
 * [[Test Case Development Guide|TcDevelGuide]]
 * [[Executable Test Case Development Rules|Executable Test Case Development Rules]]
 * [[Future enhancements |futureenhancements]]
