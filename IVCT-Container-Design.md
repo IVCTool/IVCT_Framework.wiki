@@ -16,3 +16,4 @@ The relationships are:
 
 The IVCT container images are described in detail [here](https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images).
 
+Docker images allow a user to run the IVCT Framework without having to build the IVCT Framework and its dependencies first. All that is required is a functional Docker host. See https://docs.docker.com/install/ for instructions on installing a Docker host.
