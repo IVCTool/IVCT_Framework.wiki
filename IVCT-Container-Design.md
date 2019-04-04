@@ -14,5 +14,5 @@ The relationships are:
 - **extends**: container image is based on the other container image (see Dockerfile FROM instruction)
 - **mounts**: container image mounts the indicated data volume at run-time
 
-The IVCT container images are described in detail at​ [here](https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images).
+The IVCT container images are described in detail [here](https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images).
 
