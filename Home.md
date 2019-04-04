@@ -16,7 +16,9 @@ This will be the place for all framework and test cases developers to get inform
 
 ## Docker Images
 * [[IVCT Container design|IVCT-Container-Design]]
-* [[IVCT Docker Container images|IVCT-Docker-Container-images]]
+* [[IVCT-TC-Runner-Application-image|IVCT TC Runner Application image]]
+* [[IVCT GUI image|IVCT-GUI-image]]
+* [[IVCT LogSink Application image|IVCT-LogSink-Application-image]]
 * [[Building Docker images for IVCT Framework Components|Building-Docker-images]]
 
 ## Continuous Integration and Automatic Deployment
