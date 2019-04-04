@@ -1,6 +1,6 @@
 LogSink extends the official JRE 8 Alpine image because it is basically a standalone Java application. The distribution zip resulting from the Gradle build is copied to the image filesystem, and the startup script from the distribution is set as the entrypoint of the image.
 
-**Environment Variables**
+## Environment Variables
 
 | Environment Variable Name  | Description | Default if not set |
 | ------------- | ------------- | ------------- |
