@@ -8,7 +8,7 @@ Every IVCT Component has a [Dockerfile](https://docs.docker.com/engine/reference
 
 The Dockerfiles for the IVCT Components utilize the distributions created by the gradle install process. The distribution zip is unzipped to the Docker image, and the entry point of the image is configured to start the component.
 
-# TC Runner (TC.exec)
+# IVCT TC Runner Application image (TC.exec)
 
 The Testcase Runner component image extends a Local RTI Component (LRC) image hosted in the **app-docker136.hex.tno.nl** Docker registry. The LRC image is a minimal image and provides basic functionality to launch an HLA federate application. Several LRC images are available for different RTI implementations (Pitch, Mak, Portico) and Linux distributions (Alpine, Debian, CentOS). Each LRC image includes a Java JRE. An LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRARYPATH and provides several environment variables to control the behavior of the LRC. For more information see the LRC image documentation.
 
@@ -69,7 +69,7 @@ When specifying a local settings designator file, such as "MySpecialSettings", t
 
 Any settings that it manages to read from the file in those three locations will be overriding the default settings, and in case there are settings available in several of these locations they will override each other in the same order as the files are read. If no local settings designator file is specified, the LRC will look for a file named “default.lsd”, in the same search order as above.
 
-# IVCT GUI
+# IVCT GUI image
 
 The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI Serber and GUI Frontend resulting from the Gradle build are simply added to the tomcat webapps folder.
 
@@ -81,7 +81,7 @@ The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI S
 | ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
 | IVCT_CONF | References either a directory with the properties file named `IVCT.properties` or to the properties file itself. See also [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration). | Default properties |
 
-# LogSink
+# IVCT LogSink Application image
 
 LogSink extends the official JRE 8 Alpine image because it is basically a standalone Java application. The distribution zip resulting from the Gradle build is copied to the image filesystem, and the startup script from the distribution is set as the entrypoint of the image.
 
