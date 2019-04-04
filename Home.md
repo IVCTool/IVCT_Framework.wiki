@@ -15,7 +15,9 @@ This will be the place for all framework and test cases developers to get inform
 * [[Configuration of the IVCT|IVCT_Configuration]]
 
 ## Docker Images
-* [[Building Docker images for IVCT Framework Components|IVCT-Docker-Container-images]]
+* [[IVCT Container design|IVCT-Container-Design]]
+* [[IVCT Docker Container images|IVCT-Docker-Container-images]]
+* [[Building Docker images for IVCT Framework Components|Building-Docker-images]]
 
 ## Continuous Integration and Automatic Deployment
 * [[Automatic testing, building, docker image building and deployment using Travis-CI|travis]]

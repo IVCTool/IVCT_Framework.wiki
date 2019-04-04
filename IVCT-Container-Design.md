@@ -6,7 +6,7 @@ The color coding of the images is:
 
 - **BLUE**: IVCT related container images.
 - **GREY**: IVCT data volumes (in a container image or elsewhere).
-- **WHITE**: HLA RTI related container images.
+- **WHITE**: HLA RTI related container images. These are outside the scope of the IVCT in this GitHub project.
 
 The relationships are:
 
@@ -14,5 +14,5 @@ The relationships are:
 - **extends**: container image is based on the other container image (see Dockerfile FROM instruction)
 - **mounts**: container image mounts the indicated data volume at run-time
 
-The IVCT container images are described in detail at​ https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images 
+The IVCT container images are described in detail [here](https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images).
 
