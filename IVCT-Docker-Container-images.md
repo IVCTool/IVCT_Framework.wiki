@@ -1,13 +1,5 @@
 Docker images allow a user to run the IVCT Framework without having to build the IVCT Framework and its dependencies first. All that is required is a functional Docker host. See https://docs.docker.com/install/ for instructions on installing a Docker host.
 
-# Building Docker images for IVCT Framework Components
-
-Every IVCT Component has a [Dockerfile](https://docs.docker.com/engine/reference/builder/) that describes how to build a Docker image for that component. After building the IVCT Framework using Gradle as described [here](https://github.com/MSG134/IVCT_Framework/wiki/gradleDoc) the Docker image build can be started as follows from the directory of the Dockerfile:
-
-`docker build --build-arg version=<version> -t <image tag> .`
-
-The Dockerfiles for the IVCT Components utilize the distributions created by the gradle install process. The distribution zip is unzipped to the Docker image, and the entry point of the image is configured to start the component.
-
 # IVCT TC Runner Application image (TC.exec)
 
 The Testcase Runner component image extends a Local RTI Component (LRC) image hosted in the **app-docker136.hex.tno.nl** Docker registry. The LRC image is a minimal image and provides basic functionality to launch an HLA federate application. Several LRC images are available for different RTI implementations (Pitch, Mak, Portico) and Linux distributions (Alpine, Debian, CentOS). Each LRC image includes a Java JRE. An LRC image sets the LRC libraries in the $CLASSPATH and $LD_LIBRARYPATH and provides several environment variables to control the behavior of the LRC. For more information see the LRC image documentation.
