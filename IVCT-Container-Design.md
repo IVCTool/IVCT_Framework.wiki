@@ -4,8 +4,8 @@ The containerized version of the IVCT consists of several container images. An o
 
 The color coding of the images is:
 
-- **BLUE**: IVCT related container images.
-- **GREY**: IVCT data volumes (in a container image or elsewhere).
+- **BLUE**: IVCT container images.
+- **GREY**: IVCT data volumes (as container image or other storage class).
 - **WHITE**: These are outside the scope of the IVCT in this GitHub project. E.g. the HLA RTI related container images. 
 
 The relationships are:
