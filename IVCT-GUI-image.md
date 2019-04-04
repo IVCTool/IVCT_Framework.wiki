@@ -1,4 +1,4 @@
-The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI Serber and GUI Frontend resulting from the Gradle build are simply added to the tomcat webapps folder.
+The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI Server and GUI Frontend resulting from the Gradle build are simply added to the tomcat webapps folder.
 
 **Environment Variables**
 
