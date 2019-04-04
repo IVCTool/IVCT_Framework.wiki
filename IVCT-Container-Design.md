@@ -6,7 +6,7 @@ The color coding of the images is:
 
 - **BLUE**: IVCT related container images.
 - **GREY**: IVCT data volumes (in a container image or elsewhere).
-- **WHITE**: HLA RTI related container images.
+- **WHITE**: HLA RTI related container images. These are outside the scope of the IVCT in this GitHub project.
 
 The relationships are:
 
