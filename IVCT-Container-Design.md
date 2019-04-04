@@ -14,6 +14,6 @@ The relationships are:
 - **extends**: container image is based on the other container image (see Dockerfile FROM instruction)
 - **mounts**: container image mounts the indicated data volume at run-time
 
-The IVCT container images are described in detail [here](https://github.com/MSG134/IVCT_Framework/wiki/IVCT-Docker-Container-images).
+The IVCT container images are described in detail in the other wiki pages of the Docker section.
 
 Docker images allow a user to run the IVCT Framework without having to build the IVCT Framework and its dependencies first. All that is required is a functional Docker host. See https://docs.docker.com/install/ for instructions on installing a Docker host.
