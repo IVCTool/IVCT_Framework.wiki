@@ -56,15 +56,3 @@ When specifying a local settings designator file, such as "MySpecialSettings", t
 * Then it will look for a file named "MySpecialSettings.lsd" in the working directory of the federate application.
 
 Any settings that it manages to read from the file in those three locations will be overriding the default settings, and in case there are settings available in several of these locations they will override each other in the same order as the files are read. If no local settings designator file is specified, the LRC will look for a file named “default.lsd”, in the same search order as above.
-
-# IVCT GUI image
-
-The IVCT GUI extends the official Tomcat JRE8 image. The war files for the GUI Serber and GUI Frontend resulting from the Gradle build are simply added to the tomcat webapps folder.
-
-**Environment Variables**
-
-| Environment Variable Name  | Description | Default if not set |
-| ------------- | ------------- | ------------- |
-| ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
-| ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
-| IVCT_CONF | References either a directory with the properties file named `IVCT.properties` or to the properties file itself. See also [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration). | Default properties |
