@@ -1,4 +1,4 @@
-Docker images allow a user to run the IVCT Framework without having to build the IVCT Framework and its dependencies first. All that is required is a functional Docker host. See https://docs.docker.com/install/ for instructions on installing a Docker host.
+Docker images allow a user to run the IVCT without having to build the IVCT Framework and its dependencies first. All that is required is a functional Docker host. See https://docs.docker.com/install/ for instructions on installing a Docker host.
 
 The containerized version of the IVCT consists of several container images. An overview of the container images and the relationships between container images is provided in the following figure.
 
