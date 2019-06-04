@@ -14,7 +14,11 @@ After login you will see ....
 
 # The Badge View
 
+![Badge View](images/BadgeView.PNG)
+
 
 # The SuT View
+
+![SuT View](images/SutView.PNG)
 
 
