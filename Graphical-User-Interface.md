@@ -20,5 +20,8 @@ After login you will see ....
 # The SuT View
 
 ![SuT View](images/SutView.PNG)
+![SuT View](images/SutHw.PNG)
+![SuT View](images/SutHwEncoding.PNG)
+![SuT View](images/SutHwEncodingIr.PNG)
 
 
