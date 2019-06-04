@@ -25,6 +25,6 @@ After login you will see ....
 ![SuT View](images/SutHwEncoding.PNG)
 ![SuT View](images/SutHwEncodingIr.PNG)
 ![SuT View](images/SutHwTcExec.PNG)
-![SuT View](images/SuTEdit.PNG)
+![SuT Edit](images/SuTEdit.PNG)
 
 
