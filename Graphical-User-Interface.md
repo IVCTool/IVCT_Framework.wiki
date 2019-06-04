@@ -15,6 +15,7 @@ After login you will see ....
 # The Badge View
 
 ![Badge View](images/BadgeView.PNG)
+![Badge View](images/BadgeHla.PNG)
 
 
 # The SuT View
@@ -24,5 +25,6 @@ After login you will see ....
 ![SuT View](images/SutHwEncoding.PNG)
 ![SuT View](images/SutHwEncodingIr.PNG)
 ![SuT View](images/SutHwTcExec.PNG)
+![SuT Edit](images/SuTEdit.PNG)
 
 
