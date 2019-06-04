@@ -1,1 +1,3 @@
 The Graphical User Interface (GUI) is based on a html browser....
+
+![Login Screen](images/Login.PNG)
