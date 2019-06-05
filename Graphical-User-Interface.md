@@ -32,6 +32,10 @@ A badge also contains interoperability requirements, either directly assigned to
 The System under Test (SuT) view, shows the configure systems to be tested. New systems for testing can be added with the menu <new SuT> and existing configurations can be edited, after selecting them. The selection of a SuT shows the details view for that system under test. 
 
 ![SuT View](images/SutView.PNG)
+
+The details view shows general information about the system under test, like its name, vender and version, as well as short description for its purpose. 
+If the selected SuT has already been tested, the test reports will be listed below the general information. A report can be inspected by a double-click. This will open a new tab in the content frame with a text view. You can close this tab with the close button in the menu, or you leave it open for later use. 
+
 ![SuT View](images/SutHw.PNG)
 ![SuT View](images/SutHwEncoding.PNG)
 ![SuT View](images/SutHwEncodingIr.PNG)
