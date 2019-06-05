@@ -11,6 +11,10 @@ In the standard installation, the first page will be the login screen. Only auth
 
 ![Login Screen](images/Login.PNG)
 
+After successful login the IVCT GUI will be started. The general layout concept consists of a menu bar on the top part of the page, a navigation frame on the left side with a blue background, and content frame on the right side with a white background.
+
+The Navigation frame has two parts, selectable via the little ‘^’ in the top left corner. The first one is the so called “Badges” view, and the second one is the “System under Test” view. These views are described below in more detail.
+
 # The Badge View
 
 ![Badge View](images/BadgeView.PNG)
