@@ -7,13 +7,9 @@ http:/localhost:8080
 ~~~~
 However, in your case this might be a different location. Please contact your system administrator for installation details. 
 
-# Login
-
-The IVCT tool required a login....
+In the standard installation, the first page will be the login screen. Only authorized users are allowed to use the IVCT installation. Again, please contact your system administrator for your user credentials (the initial installation will use admin/admin)
 
 ![Login Screen](images/Login.PNG)
-
-After login you will see ....
 
 # The Badge View
 
