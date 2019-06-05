@@ -37,6 +37,9 @@ The details view shows general information about the system under test, like its
 If the selected SuT has already been tested, the test reports will be listed below the general information. A report can be inspected by a double-click. This will open a new tab in the content frame with a text view. You can close this tab with the close button in the menu, or you leave it open for later use. 
 
 ![SuT View](images/SutHw.PNG)
+
+When selecting a SuT in the navigation frame, the underlying badges are shown. These are the badges which are named in the conformance statement when creating a SuT description. Selecting a badge will show the details to be used for testing the contained interoperability requirements. These are test case parameters, optionally some extra parameters as required by some test cases, and finally the list of interoperability requirements. 
+
 ![SuT View](images/SutHwEncoding.PNG)
 ![SuT View](images/SutHwEncodingIr.PNG)
 ![SuT View](images/SutHwTcExec.PNG)
