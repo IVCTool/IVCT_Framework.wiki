@@ -17,7 +17,13 @@ The Navigation frame has two parts, selectable via the little ‘^’ in the top
 
 # The Badge View
 
+In the badge view, all installed compliance badges are shown. While no badge is selected in the navigation frame, the content frame shows the same overview list in an iconic layout. 
+
 ![Badge View](images/BadgeView.PNG)
+
+When a badge is selected in the navigation frame, the details will be shown in the content frame. These general information like the name, a short description and a visual key representing the badge.
+A badge also contains interoperability requirements, either directly assigned to the badge, or indirectly by a dependency definition to another badge. These interoperability requirements are assigned to test cases, which need to be passed in order to be considered compliant to that badge. 
+
 ![Badge View](images/BadgeHla.PNG)
 
 
