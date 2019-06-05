@@ -26,7 +26,8 @@ This will be the place for all framework and test cases developers to get inform
 
 ## Running the tools
 * [[Setup the JMS broker]]
-* [[Running IVCT using the command line interface|commandlinetool]]
+* [[The graphical user interface|Graphical User Interface]]
+* [[The command line interface|commandlinetool]]
 * [[Reading and understanding Test Case logfiles]]
 
 ## Extending the framework
