@@ -1,8 +1,11 @@
-The Graphical User Interface (GUI) is based on a html browser....
-
 # Introduction
 
-...the general concept...
+The Graphical User Interface (GUI) is browser application, based on a web server running in your IVCT installation. You need to open your preferred html browser and open up the URL to the web server. In a local installation, this would be typically
+
+~~~~
+http:/localhost:8080
+~~~~
+
 
 # Login
 
