@@ -5,7 +5,7 @@ The Graphical User Interface (GUI) is browser application, based on a web server
 ~~~~
 http:/localhost:8080
 ~~~~
-
+However, in your case this might be a different location. Please contact your system administrator for installation details. 
 
 # Login
 
