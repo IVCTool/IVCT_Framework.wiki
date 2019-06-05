@@ -49,6 +49,10 @@ In order to test an interoperability requirement, it must be selected in the nav
 The test case execution tab shows the current status of the running test case. The messages in the status table are created by the test case and will give insights on the current test activity. A detailed protocol log shows the current output of the running test case.
 
 ![SuT View](images/SutHwTcExec.PNG)
+
+The creation and editing of SuT descriptions will be opened in an edit tab. In that tab you may change the name, vendor and version, as well as the description text for the SuT. 
+An important part of the description is the definition of the SuT capabilities. The selection of the available badges, is considered as the conformance statement of the SuT. This selection will define the interoperability requirements to be used for the compliance testing. 
+
 ![SuT Edit](images/SuTEdit.PNG)
 
 
