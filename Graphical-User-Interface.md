@@ -41,6 +41,9 @@ If the selected SuT has already been tested, the test reports will be listed bel
 When selecting a SuT in the navigation frame, the underlying badges are shown. These are the badges which are named in the conformance statement when creating a SuT description. Selecting a badge will show the details to be used for testing the contained interoperability requirements. These are test case parameters, optionally some extra parameters as required by some test cases, and finally the list of interoperability requirements. 
 
 ![SuT View](images/SutHwEncoding.PNG)
+
+In order to test an interoperability requirement, it must be selected in the navigation frame. That opens a detail view in the content frame, with a short description and a list of reports with existing protocol files. With the button <TC execute> in the menu frame, the test case assigned to this interoperability requirement can be started. This will open a new tab in the content frame.
+
 ![SuT View](images/SutHwEncodingIr.PNG)
 ![SuT View](images/SutHwTcExec.PNG)
 ![SuT Edit](images/SuTEdit.PNG)
