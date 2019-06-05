@@ -46,7 +46,7 @@ In order to test an interoperability requirement, it must be selected in the nav
 
 ![SuT View](images/SutHwEncodingIr.PNG)
 
-The test case execution shows the current status of the running test case. The messages in the status table are created by the test case and will give insights on the current test activity. A detailed protocol log shows the current output of the running test case.
+The test case execution tab shows the current status of the running test case. The messages in the status table are created by the test case and will give insights on the current test activity. A detailed protocol log shows the current output of the running test case.
 
 ![SuT View](images/SutHwTcExec.PNG)
 ![SuT Edit](images/SuTEdit.PNG)
