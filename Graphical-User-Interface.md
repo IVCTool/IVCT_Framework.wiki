@@ -45,6 +45,9 @@ When selecting a SuT in the navigation frame, the underlying badges are shown. T
 In order to test an interoperability requirement, it must be selected in the navigation frame. That opens a detail view in the content frame, with a short description and a list of reports with existing protocol files. With the button <TC execute> in the menu frame, the test case assigned to this interoperability requirement can be started. This will open a new tab in the content frame.
 
 ![SuT View](images/SutHwEncodingIr.PNG)
+
+The test case execution shows the current status of the running test case. The messages in the status table are created by the test case and will give insights on the current test activity. A detailed protocol log shows the current output of the running test case.
+
 ![SuT View](images/SutHwTcExec.PNG)
 ![SuT Edit](images/SuTEdit.PNG)
 
