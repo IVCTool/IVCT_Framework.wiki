@@ -6,7 +6,6 @@ The Testcase Runner component image extends a Local RTI Component (LRC) image ho
 | ------------- | ------------- | ------------- |
 | ACTIVEMQ_HOST | Hostname/IP of the Active MQ host | `localhost` |
 | ACTIVEMQ_PORT | Port at which Active MQ can be reached at the host | `61616` |
-| IVCT_CONF | References either a directory with the properties file named `IVCT.properties` or to the properties file itself. See also [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration). | Default properties |
-| SETTINGS_DESIGNATOR | The RTI specific local settings designator to used by the test case when connecting to the Local RTI Component | Empty string |
+| IVCT_CONF | References either a directory with the properties file named `IVCT.properties` or to the properties file itself. See also [IVCT Configuration directory](https://github.com/MSG134/IVCT_Framework/wiki/IVCT_Configuration). | Default properties (will be /root/conf) |
 
 For more environment variables see the LRC image documentation.
