@@ -1,8 +1,8 @@
 # Travis-CI
 
-Travis-CI is a free Continuous Integration Framework for testing and deploying open source projects automatically. Travis-CI has been configured to automatically build and test the IVCT after each commit, and to build and deploy the corresponding [Docker Images](https://github.com/MSG134/IVCT_Framework/wiki/docker) for the IVCT Components.
+Travis-CI is a free Continuous Integration Framework for testing and deploying open source projects automatically. Travis-CI has been configured to automatically build and test the IVCT after each commit, and to build and deploy the corresponding [Docker Images](https://github.com/IVCTool/IVCT_Framework/wiki/docker) for the IVCT Components.
 
-You can observe of the Travis CI environment [here](https://travis-ci.org/MSG134/IVCT_Framework) or by clicking the build <passing/failing> badge on the GitHub repository README page.
+You can observe of the Travis CI environment [here](https://travis-ci.org/IVCTool/IVCT_Framework) or by clicking the build <passing/failing> badge on the GitHub repository README page.
 
 # Travis-CI Configuration
 
@@ -51,5 +51,3 @@ In order to push the built Docker Images to the Docker container registries, use
 ## Build trigger restrictions
 
 It is possible to restrict Travis CI to only run for specific branches, or specific commits (for example only tagged commits). This is currently not done yet. It should be discussed for which branches Travis should run, and how it should tag the resulting Docker images accordingly.
-
-
