@@ -1,6 +1,10 @@
 # Welcome to the IVCT wiki!
 
-This will be the place for all framework and test cases developers to get information about the structure and the status of the IVCT software. 
+> **NOTE: These wiki pages are being redesigned. Most pages will 
+> be moved into a 'docs' section of the repository to 
+> make them part of the version controlled files.**
+
+ 
 
 ## Preparations
 * [[IVCT Module Overview]]
